@@ -236,3 +236,95 @@ msgstr "An editable table for channels, streaming services and dates."
 
 msgid "animewp：人物を上寄せで切り抜く"
 msgstr "AnimeWP · Top-aligned portrait"
+
+msgctxt "Custom template name"
+msgid "animewp：作品紹介ページ（ページ内メニュー）"
+msgstr "Landing page"
+
+msgctxt "Custom template name"
+msgid "animewp：自由な全面レイアウト"
+msgstr "Full-width canvas"
+
+msgctxt "Custom template name"
+msgid "animewp：左固定メニュー"
+msgstr "Left sidebar"
+
+msgctxt "Custom template name"
+msgid "animewp：右固定メニュー"
+msgstr "Right sidebar"
+
+msgctxt "Custom template name"
+msgid "animewp：全面表示メニュー"
+msgstr "Full-screen menu"
+
+msgctxt "Custom template name"
+msgid "animewp：余白の作品紹介（画像フッター）"
+msgstr "Showcase"
+
+msgctxt "Template part name"
+msgid "上部ヘッダー"
+msgstr "Site header"
+
+msgctxt "Template part name"
+msgid "左固定ヘッダー"
+msgstr "Left sidebar header"
+
+msgctxt "Template part name"
+msgid "右固定ヘッダー"
+msgstr "Right sidebar header"
+
+msgctxt "Template part name"
+msgid "全面表示メニューのヘッダー"
+msgstr "Full-screen menu header"
+
+msgctxt "Template part name"
+msgid "ページ内メニューのヘッダー"
+msgstr "Landing page header"
+
+msgctxt "Template part name"
+msgid "フッター"
+msgstr "Footer"
+
+msgctxt "Template part name"
+msgid "コメント"
+msgstr "Comments"
+
+msgctxt "Template part name"
+msgid "透ける上部ヘッダー"
+msgstr "Glass header"
+
+msgctxt "Template part name"
+msgid "キービジュアルを見せるヘッダー"
+msgstr "Header over artwork"
+
+msgctxt "Template part name"
+msgid "画像とサイトマップのフッター"
+msgstr "Illustrated footer"
+
+msgctxt "Template part name"
+msgid "公式SNSと制作・権利情報のフッター"
+msgstr "Credits and social links"
+
+msgid "共通メニューとフッターの間に本文を全幅で配置します。タイトルは本文に追加します。"
+msgstr "Start with an empty page between the site menu and footer. Add your own heading in the content."
+
+msgid "作品LP用。作品紹介・各話・放送予定などのページ内リンクが付いたヘッダーです。"
+msgstr "Jump to sections of a single page. Use with the illustrated starter for a working menu."
+
+msgid "ページ内メニューがスクロール中も残り、最後に画像付きフッターを表示します。"
+msgstr "Keep the section menu visible while scrolling and finish with an illustrated footer."
+
+msgid "左にメニューを固定し、右に本文を表示します。狭い画面では上部メニューになります。"
+msgstr "Keep the menu on the left of the article. It moves to the top on smaller screens."
+
+msgid "右にメニューを固定し、左に本文を表示します。狭い画面では上部メニューになります。"
+msgstr "Keep the menu on the right of the article. It moves to the top on smaller screens."
+
+msgid "画面幅にかかわらず、ボタンを押すとメニューが全面に開きます。"
+msgstr "Open a full-screen menu from a button on desktop and mobile."
+
+msgid "お知らせ・公式SNSへの案内"
+msgstr "News or social link"
+
+msgid "お知らせへのボタンです。公式SNSに案内する場合はボタン名とリンク先を変更します。"
+msgstr "Links to the news section. Edit the label and destination to link to a social profile."

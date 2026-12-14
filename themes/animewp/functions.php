@@ -26,6 +26,28 @@ function animewp_setup() {
 }
 add_action( 'after_setup_theme', 'animewp_setup' );
 
+/** Explain the six page layouts in the Site Editor's Templates gallery. */
+function animewp_describe_templates( $templates, $query, $type ) {
+	if ( 'wp_template' !== $type ) {
+		return $templates;
+	}
+	$descriptions = array(
+		'animewp-canvas'   => __( '共通メニューとフッターの間に本文を全幅で配置します。タイトルは本文に追加します。', 'animewp' ),
+		'animewp-landing'  => __( '作品LP用。作品紹介・各話・放送予定などのページ内リンクが付いたヘッダーです。', 'animewp' ),
+		'animewp-showcase' => __( 'ページ内メニューがスクロール中も残り、最後に画像付きフッターを表示します。', 'animewp' ),
+		'animewp-left'     => __( '左にメニューを固定し、右に本文を表示します。狭い画面では上部メニューになります。', 'animewp' ),
+		'animewp-right'    => __( '右にメニューを固定し、左に本文を表示します。狭い画面では上部メニューになります。', 'animewp' ),
+		'animewp-overlay'  => __( '画面幅にかかわらず、ボタンを押すとメニューが全面に開きます。', 'animewp' ),
+	);
+	foreach ( $templates as $template ) {
+		if ( 'animewp' === $template->theme && 'theme' === $template->source && empty( $template->description ) && isset( $descriptions[ $template->slug ] ) ) {
+			$template->description = $descriptions[ $template->slug ];
+		}
+	}
+	return $templates;
+}
+add_filter( 'get_block_templates', 'animewp_describe_templates', 10, 3 );
+
 function animewp_assets() {
 	wp_enqueue_style( 'animewp-compat', get_theme_file_uri( 'assets/css/compat.css' ), array(), wp_get_theme()->get( 'Version' ) );
 	wp_enqueue_style( 'animewp-theme', get_theme_file_uri( 'assets/css/animewp.css' ), array( 'animewp-compat' ), wp_get_theme()->get( 'Version' ) );

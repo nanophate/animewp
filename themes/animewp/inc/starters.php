@@ -349,7 +349,11 @@ function animewp_starter_preview() {
 		<?php echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?>
 		<main id="animewp-main" class="wp-block-group animewp-preview-main animewp-main has-global-padding is-layout-constrained<?php echo $show_title ? '' : ' animewp-main--landing'; ?>">
 			<?php if ( $show_title ) : ?>
-				<h1 class="wp-block-post-title"><?php echo esc_html( $starters[ $key ]['title'] ); ?></h1>
+				<div class="wp-block-group alignwide animewp-entry-intro">
+					<div class="wp-block-group animewp-entry-heading">
+						<h1 class="wp-block-post-title has-x-large-font-size has-animewp-serif-font-family"><?php echo esc_html( $starters[ $key ]['title'] ); ?></h1>
+					</div>
+				</div>
 			<?php endif; ?>
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?>
 		</main>

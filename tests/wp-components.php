@@ -153,6 +153,14 @@ $expected_template_parts = array(
 	'header-glass', 'header-hero', 'header-landing', 'header-left',
 	'header-overlay', 'header-right', 'header',
 );
+$layout_descriptions = array();
+foreach ( get_block_templates( array(), 'wp_template' ) as $template ) {
+	if ( 'theme' === $template->source && str_starts_with( $template->slug, 'animewp-' ) ) {
+		$layout_descriptions[ $template->slug ] = $template->description;
+	}
+}
+$check( 'six custom layouts have distinct descriptions for the Templates gallery',
+	6 === count( array_unique( array_filter( $layout_descriptions ) ) ) );
 foreach ( array( 'templates' => $expected_theme_templates, 'parts' => $expected_template_parts ) as $directory => $expected_files ) {
 	$paths = glob( get_theme_file_path( $directory . '/*.html' ) );
 	$actual_files = array_map( static fn( $path ) => basename( $path, '.html' ), $paths );

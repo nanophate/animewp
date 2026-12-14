@@ -102,6 +102,32 @@ test( 'illustrated landing page aligns the title, navigation and content and lin
 	await expect( page.locator( '#onair table' ) ).toBeInViewport();
 } );
 
+test( '404 search leads through a result thumbnail to a responsive article', async ( { page } ) => {
+	await page.goto( '/?p=987654321' );
+	await expect( page.locator( '.animewp-not-found nav a' ) ).toBeVisible();
+	const search = page.locator( '.animewp-not-found input[type="search"]' );
+	await search.fill( fixtures().news.title );
+	await search.press( 'Enter' );
+	const result = page.locator( '.animewp-index-row' ).filter( { hasText: fixtures().news.title } ).first();
+	await expect( result.locator( '.wp-block-post-featured-image a' ) ).toHaveAttribute( 'href', fixtures().news.url );
+	await result.locator( '.wp-block-post-featured-image a' ).click();
+	const intro = page.locator( '.animewp-entry-intro' );
+	await expect( intro.locator( 'h1' ) ).toHaveText( fixtures().news.title );
+	await intro.locator( 'img' ).evaluate( ( image ) => image.decode() );
+	for ( const width of [ 1280, 375, 320 ] ) {
+		await page.setViewportSize( { width, height: 844 } );
+		const title = await intro.locator( 'h1' ).boundingBox();
+		const picture = await intro.locator( 'img' ).boundingBox();
+		expect( picture.height ).toBeLessThanOrEqual( 449 );
+		if ( width >= 782 ) {
+			expect( title.x + title.width ).toBeLessThanOrEqual( picture.x );
+		} else {
+			expect( title.y + title.height ).toBeLessThanOrEqual( picture.y );
+		}
+		expect( await page.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth ) ).toBeLessThanOrEqual( 1 );
+	}
+} );
+
 test( 'core-only basic is readable at desktop and 375px', async ( { page } ) => {
 	wp( 'plugin', 'deactivate', 'animewp-blocks' );
 	try {

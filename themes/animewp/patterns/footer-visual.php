@@ -7,8 +7,8 @@
  * Block Types: core/template-part/footer
  */
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/animewp-key-visual-b.svg' ) ); ?>","dimRatio":0,"overlayColor":"base","isUserOverlayColor":true,"minHeight":360,"isDark":false,"align":"full","className":"animewp-footer-visual","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover alignfull is-light animewp-footer-visual" style="min-height:360px"><span aria-hidden="true" class="wp-block-cover__background has-base-background-color has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/animewp-key-visual-b.svg' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
+<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/last-tide-radio-room.webp' ) ); ?>","dimRatio":0,"overlayColor":"base","isUserOverlayColor":true,"minHeight":360,"isDark":false,"align":"full","className":"animewp-footer-visual","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull is-light animewp-footer-visual" style="min-height:360px"><span aria-hidden="true" class="wp-block-cover__background has-base-background-color has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/last-tide-radio-room.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
 <!-- wp:columns {"className":"animewp-media-columns"} -->
 <div class="wp-block-columns animewp-media-columns">
 <!-- wp:column -->
@@ -28,11 +28,11 @@
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"animewp-eyebrow","fontFamily":"animewp-role-display"} -->
-<p class="animewp-eyebrow has-animewp-role-display-font-family">OFFICIAL LINKS</p>
+<p class="animewp-eyebrow has-animewp-role-display-font-family">UPDATES</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#animewp-social">SNSのURLを設定</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#news">お知らせを読む</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -56,14 +56,14 @@
 <!-- /wp:navigation -->
 <!-- wp:group {"layout":{"type":"default"},"className":"animewp-footer-meta"} -->
 <div class="wp-block-group animewp-footer-meta">
-<!-- wp:paragraph -->
-<p>プライバシーポリシー・お問い合わせ：各固定ページを作成し、リンクを設定してください。</p>
+<!-- wp:group {"className":"animewp-footer-credit","style":{"spacing":{"blockGap":"0.4rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group animewp-footer-credit"><!-- wp:paragraph -->
+<p>©</p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"animewp-footer-credit"} -->
-<p class="animewp-footer-credit">© 権利者名を入力</p>
-<!-- /wp:paragraph -->
+<!-- wp:site-title {"level":0,"isLink":false,"fontSize":"small"} /--></div>
+<!-- /wp:group -->
 <!-- wp:paragraph {"className":"animewp-page-top","fontFamily":"animewp-role-display"} -->
-<p class="animewp-page-top has-animewp-role-display-font-family"><a href="#">PAGE TOP ↑</a></p>
+<p class="animewp-page-top has-animewp-role-display-font-family"><a href="#animewp-main">PAGE TOP ↑</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

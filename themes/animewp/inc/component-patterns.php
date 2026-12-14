@@ -335,8 +335,8 @@ function animewp_component_catalog(): array {
 			'width' => 880,
 		),
 		'part-footer-social' => array(
-			'title' => __( '公式SNSへの案内', 'animewp' ),
-			'description' => __( 'フッターや本文に置ける公式リンクの見出しと案内ボタン。', 'animewp' ),
+			'title' => __( 'お知らせ・公式SNSへの案内', 'animewp' ),
+			'description' => __( 'お知らせへのボタンです。公式SNSに案内する場合はボタン名とリンク先を変更します。', 'animewp' ),
 			'source' => 'animewp/footer-visual',
 			'path' => array( 0, 0, 1, 0 ),
 			'block' => 'core/group',

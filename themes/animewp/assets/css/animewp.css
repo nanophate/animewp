@@ -62,6 +62,39 @@
 .animewp-main .post-password-form label { display: inline-block; margin: 8px 16px 8px 0; }
 .animewp-main .wp-block-post-featured-image { margin-block: 32px; }
 .animewp-main .wp-block-post-featured-image img { object-fit: cover; }
+/* Keep the text column readable without an image. Only reserve the art column
+ * when WordPress actually renders the Featured Image block. */
+.animewp-entry-intro {
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+  padding-block-end: clamp(1.5rem, 3vw, 2.5rem);
+  border-block-end: 1px solid var(--animewp-line);
+}
+.animewp-entry-intro > .animewp-entry-heading {
+  max-width: var(--wp--style--global--content-size);
+  margin-inline: auto;
+  min-width: 0;
+}
+.animewp-entry-intro .animewp-entry-meta { font-variant-numeric: tabular-nums; }
+.animewp-entry-intro .animewp-entry-image { margin-block: 0; }
+.animewp-entry-image img:where(:not([style*="height:"])) {
+  max-height: clamp(16rem, 34vw, 28rem);
+  object-position: 50% 18%;
+}
+.animewp-entry-intro:has(> .animewp-entry-image) {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  border: none;
+  padding-block-end: 0;
+}
+.animewp-entry-intro:has(> .animewp-entry-image) > .animewp-entry-heading { margin-inline: 0; }
+@media (min-width: 782px) {
+  .animewp-entry-intro:has(> .animewp-entry-image) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
+.animewp-main .wp-block-query-title { text-wrap: pretty; }
+.animewp-not-found { padding-block: clamp(1rem, 3vw, 3rem); }
+.animewp-not-found .wp-block-home-link a { display: inline-flex; align-items: center; min-height: 44px; }
+.animewp-not-found .wp-block-home-link a::before { content: '←'; margin-inline-end: 0.65em; }
 .animewp-section {
   padding-block: var(--animewp-section-space);
   border-top: 1px solid var(--animewp-line);
@@ -75,6 +108,32 @@
 .animewp-home-intro .wp-block-columns { align-items: center; }
 .animewp-home-intro .wp-block-site-title { font-size: clamp(2.2rem, 4vw, 4rem); }
 .animewp-home-intro .wp-block-image img { width: 100%; }
+.animewp-home-news {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  border-block-start: 1px solid var(--animewp-line);
+  padding-block-start: clamp(2rem, 4vw, 4rem);
+  scroll-margin-block-start: 2rem;
+}
+.animewp-home-news > .animewp-news-query { margin-block-start: 0; min-width: 0; }
+@media (min-width: 782px) {
+  .animewp-home-news { grid-template-columns: 1fr 3fr; }
+}
+.animewp-index-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+  border-block-end: 1px solid var(--animewp-line);
+}
+.animewp-index-row > .wp-block-group { min-width: 0; }
+.animewp-index-row > .wp-block-post-featured-image { flex: 0 0 23%; margin: 0; }
+.animewp-index-row .wp-block-post-title a { text-decoration: none; }
+.animewp-index-row .wp-block-post-title a:is(:hover, :focus-visible) { text-decoration: underline; }
+.animewp-index-row .wp-block-post-date { font-variant-numeric: tabular-nums; }
+.animewp-news-list:has(.animewp-index-row) > li { margin-block: 0; }
+.animewp-home-news .animewp-news-list > li:first-child .animewp-index-row { padding-block-start: 0; }
 .animewp-hero { padding: clamp(24px, 4vw, 64px); margin-block-start: 0; }
 .animewp-hero .animewp-hero-safe { width: 100%; }
 .animewp-hero .animewp-hero-info { margin-inline: 0 auto; max-width: 420px; }
@@ -146,6 +205,9 @@
 .animewp-video-placeholder > .wp-block-video { margin-block-end: 24px; }
 .animewp-video-placeholder video:not([src]) { display: none; }
 .animewp-post-navigation { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; padding-block: 40px; border-top: 1px solid var(--animewp-line); }
+.animewp-post-navigation > .wp-block-post-navigation-link { flex: 1 1 15rem; min-width: 0; }
+.animewp-post-navigation .post-navigation-link-next { text-align: end; }
+.animewp-post-navigation a { display: inline-block; min-height: 44px; }
 .animewp-comments { margin-block-start: 64px; }
 .animewp-comment { border-top: 1px solid var(--animewp-line); padding-block: 24px; }
 .animewp-comments .wp-block-comment-author-name { font-weight: 600; }

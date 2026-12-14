@@ -5,6 +5,11 @@ wp_set_current_user( 1 );
 $pages = array();
 $news_id = wp_insert_post( wp_slash( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Browser QA news post', 'post_content' => '<!-- wp:paragraph --><p>Published news belongs in the sample page news list.</p><!-- /wp:paragraph -->' ) ), true );
 if ( is_wp_error( $news_id ) ) { WP_CLI::error( 'Cannot create browser news post.' ); }
+// A tall portrait exposes unbounded featured images in both the list and the post.
+$upload = wp_upload_bits( 'fixture-portrait.webp', null, file_get_contents( get_theme_file_path( 'assets/images/last-tide-mira.webp' ) ) );
+if ( $upload['error'] ) { WP_CLI::error( $upload['error'] ); }
+$portrait = wp_insert_attachment( array( 'post_mime_type' => 'image/webp', 'post_title' => 'QA portrait', 'post_status' => 'inherit' ), $upload['file'], $news_id, true );
+if ( is_wp_error( $portrait ) || ! set_post_thumbnail( $news_id, $portrait ) ) { WP_CLI::error( 'Cannot set the news portrait.' ); }
 $pages['news'] = array( 'id' => $news_id, 'title' => 'Browser QA news post', 'url' => get_permalink( $news_id ) );
 function animewp_browser_page( $key, $content, $template = 'animewp-canvas' ) {
 	$id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Browser QA ' . $key, 'post_content' => $content, 'meta_input' => array( '_wp_page_template' => $template ) ) ), true );
