@@ -57,7 +57,7 @@ function animewp_register_designs() {
 	$styles = array(
 		'core/group'     => array( 'animewp-reveal' => __( 'animewp：控えめに表示', 'animewp' ), 'animewp-texture' => __( 'animewp：細い罫線のテクスチャ', 'animewp' ) ),
 		'core/details'   => array( 'animewp-details' => __( 'animewp：開閉カード', 'animewp' ) ),
-		'core/image'     => array( 'animewp-portrait' => __( 'animewp：人物画像', 'animewp' ), 'animewp-fade-start' => __( 'animewp：左端をフェード', 'animewp' ), 'animewp-fade-bottom' => __( 'animewp：下端をフェード', 'animewp' ) ),
+		'core/image'     => array( 'animewp-portrait' => __( 'animewp：人物画像', 'animewp' ), 'animewp-portrait-crop' => __( 'animewp：人物を上寄せで切り抜く', 'animewp' ), 'animewp-fade-start' => __( 'animewp：左端をフェード', 'animewp' ), 'animewp-fade-bottom' => __( 'animewp：下端をフェード', 'animewp' ) ),
 	);
 	foreach ( $styles as $block_name => $definitions ) {
 		foreach ( $definitions as $name => $label ) {
@@ -91,8 +91,8 @@ function animewp_register_examples() {
 		register_block_pattern(
 			$data['slug'],
 			array(
-				'title'         => $data['title'],
-				'description'   => $data['description'],
+				'title'         => translate( $data['title'], 'animewp' ),
+				'description'   => translate( $data['description'], 'animewp' ),
 				'categories'    => array_filter( array_map( 'trim', explode( ',', $data['categories'] ) ) ),
 				'content'       => ob_get_clean(),
 				'viewportWidth' => (int) $data['viewport'] ? (int) $data['viewport'] : 1280,

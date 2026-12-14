@@ -39,8 +39,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <p class="is-style-animewp-label">TV ANIMATION</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":1,"className":"is-style-animewp-display"} -->
-<h1 class="wp-block-heading is-style-animewp-display">作品タイトル</h1>
+<!-- wp:heading {"className":"is-style-animewp-display","fontSize":"xx-large"} -->
+<h2 class="wp-block-heading is-style-animewp-display has-xx-large-font-size">作品タイトル</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-animewp-catchphrase"} -->

@@ -23,6 +23,7 @@ function animewp_browser_header_page( $key, $header, $body ) {
 	wp_set_object_terms( $template, 'animewp', 'wp_theme' );
 	return animewp_browser_page( $key, $body, $slug );
 }
+$pages['landing'] = animewp_browser_page( 'landing', animewp_pattern_content( 'animewp/page-landing' ), 'animewp-landing' );
 foreach ( array( 'basic', 'simple', 'blur', 'drift' ) as $key ) {
 	$pages[ $key ] = animewp_browser_page( $key, animewp_pattern_content( 'animewp/page-' . $key ), 'basic' === $key ? 'animewp-canvas' : 'animewp-showcase' );
 }

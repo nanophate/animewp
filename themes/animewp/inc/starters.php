@@ -10,11 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Pages that can be added as drafts. The full example pages need AnimeWP
- * Blocks; without it only the pages built from core blocks are offered.
+ * Pages that can be added as drafts. Only registered examples are offered,
+ * so the illustrated landing page is available even without AnimeWP Blocks.
  */
 function animewp_starters() {
 	$starters = array(
+		'landing'     => array( 'pattern' => 'animewp/page-landing', 'title' => __( 'イラストで魅せる作品LP', 'animewp' ), 'template' => 'animewp-landing' ),
 		'basic'       => array( 'pattern' => 'animewp/page-basic', 'title' => __( '作品紹介 — テーマだけで作る', 'animewp' ), 'template' => 'animewp-canvas' ),
 		'simple'      => array( 'pattern' => 'animewp/page-simple', 'title' => __( '作品紹介 — シンプル', 'animewp' ), 'template' => 'animewp-canvas' ),
 		'blur'        => array( 'pattern' => 'animewp/page-blur', 'title' => __( '作品紹介 — ぼかしから現れる', 'animewp' ), 'template' => 'animewp-canvas' ),
@@ -56,61 +57,104 @@ function animewp_starter_menu() {
 }
 add_action( 'admin_menu', 'animewp_starter_menu' );
 
+/** Keep setup explicit. Returning users can see which page will reopen. */
 function animewp_starter_screen() {
 	if ( ! animewp_can_import() ) {
 		wp_die( esc_html__( 'この操作を行う権限がありません。', 'animewp' ), '', array( 'response' => 403 ) );
 	}
+	$imports  = get_option( 'animewp_starter_imports_v1', array() );
+	$registry = WP_Block_Patterns_Registry::get_instance();
 	?>
 	<style>
-		.animewp-onboarding__steps { max-width: 760px; line-height: 1.9; }
-		.animewp-onboarding__lang { max-width: 760px; margin-block: 16px 24px; }
-		.animewp-onboarding__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; max-width: 1100px; }
-		.animewp-onboarding__cards .card { max-width: none; margin: 0; }
-		.animewp-onboarding__cards .regular-text { width: 100%; }
+		.animewp-onboarding { max-width: 1120px; }
+		.animewp-onboarding__steps { margin: 16px 0; padding: 16px 20px 12px 36px; background: white; border-inline-start: 4px solid var(--wp-admin-theme-color, #2271b1); line-height: 1.8; }
+		.animewp-onboarding__steps a { display: inline-block; }
+		.animewp-onboarding summary { cursor: pointer; }
+		.animewp-onboarding__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-block: 16px; }
+		.animewp-onboarding__cards .card { display: flex; flex-direction: column; min-width: 0; max-width: none; margin: 0; padding: 20px; overflow-wrap: anywhere; }
+		.animewp-onboarding__cards h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
+		.animewp-onboarding__cards p { margin: 0 0 12px; }
+		.animewp-onboarding__cards .regular-text { width: 100%; margin: 4px 0 0; }
+		.animewp-onboarding__cards .button { white-space: normal; }
+		.animewp-onboarding__cards .dashicons-external { font-size: 16px; width: 16px; height: 16px; vertical-align: text-bottom; }
+		.animewp-onboarding__actions { margin-top: auto; }
+		.animewp-onboarding__featured { grid-column: 1 / -1; }
+		.animewp-onboarding__featured img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 16px; }
+		@media (min-width: 960px) {
+			.animewp-onboarding__cards .animewp-onboarding__featured { display: grid; grid-template-columns: 44% 1fr; column-gap: 28px; align-items: center; }
+			.animewp-onboarding__featured img { grid-row: 1 / 3; height: 100%; margin: 0; }
+			.animewp-onboarding__featured .animewp-onboarding__actions { margin-top: 0; }
+		}
 	</style>
 	<div class="wrap animewp-onboarding">
 		<h1><?php esc_html_e( 'animewp をはじめる', 'animewp' ); ?></h1>
-		<p><?php esc_html_e( '見本のページを下書きに追加し、文章と画像を差し替えるところから始めます。ページ・メニュー・ホーム設定は、ここで選ぶまで変更しません。', 'animewp' ); ?></p>
+		<p><?php esc_html_e( '見本を選んで下書きを作成します。公開中のページやメニュー、ホームページの設定は変わりません。', 'animewp' ); ?></p>
 		<ol class="animewp-onboarding__steps">
-			<li><strong><?php esc_html_e( 'ページを追加', 'animewp' ); ?></strong> — <?php esc_html_e( '下の見本から選び、下書きとして追加します。', 'animewp' ); ?></li>
-			<li><strong><?php esc_html_e( '配色を選ぶ', 'animewp' ); ?></strong> — <a href="<?php echo esc_url( admin_url( 'site-editor.php?path=/wp_global_styles' ) ); ?>"><?php esc_html_e( 'スタイル', 'animewp' ); ?></a> <?php esc_html_e( 'の「パレット」で白黒・夜空・桜・青空・夕暮れから選び、各色を自由に変えます。', 'animewp' ); ?></li>
-			<li><strong><?php esc_html_e( '文字のスタイルを整える', 'animewp' ); ?></strong> — <?php esc_html_e( 'スタイル → ブロック → 段落／見出しで、英字ラベル・キャッチコピー・大見出しなどの書体と字間をまとめて変えます。', 'animewp' ); ?></li>
-			<li><strong><?php esc_html_e( '動きを付ける（任意）', 'animewp' ); ?></strong> — <?php esc_html_e( 'ブロックを選び、右側の「モーション」で登場の動きを選びます。グループに付けると中身が順に動きます。（AnimeWP Blocks が必要です）', 'animewp' ); ?></li>
+			<li><strong><?php esc_html_e( '本文を編集', 'animewp' ); ?></strong>　<?php esc_html_e( '「リスト表示」から区画を選び、作品名・画像・放送情報を差し替えます。LPの作品名はページ名とは別に編集できます。', 'animewp' ); ?></li>
+			<li><strong><?php esc_html_e( 'サイトを整える', 'animewp' ); ?></strong>　<a href="<?php echo esc_url( admin_url( 'site-editor.php?path=/wp_global_styles' ) ); ?>"><?php esc_html_e( '配色と書体', 'animewp' ); ?></a> ・ <a href="<?php echo esc_url( admin_url( 'site-editor.php?postType=wp_template_part&postId=animewp%2F%2Fheader-landing&canvas=edit' ) ); ?>"><?php esc_html_e( '作品LPのヘッダー', 'animewp' ); ?></a> ・ <a href="<?php echo esc_url( admin_url( 'site-editor.php?path=/navigation' ) ); ?>"><?php esc_html_e( '共通メニュー', 'animewp' ); ?></a></li>
+			<li><strong><?php esc_html_e( '公開前に確認', 'animewp' ); ?></strong>　<?php esc_html_e( 'スマートフォンでも見出しと画像を確認し、ボタンとメニューのリンク先を試します。', 'animewp' ); ?>
+			<?php if ( current_user_can( 'manage_options' ) ) : ?>
+				<?php
+				printf(
+					/* translators: %s is a link to the WordPress Reading Settings screen. */
+					esc_html__( '公開後にホームページとして使う場合は、%sで固定ページを選びます。', 'animewp' ),
+					'<a href="' . esc_url( admin_url( 'options-reading.php' ) ) . '">' . esc_html__( '表示設定', 'animewp' ) . '</a>'
+				);
+				?>
+			<?php endif; ?>
+			</li>
 		</ol>
-		<details class="animewp-onboarding__lang">
+		<h2><?php esc_html_e( '見本のページ', 'animewp' ); ?></h2>
+		<?php if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'animewp/carousel' ) ) : ?>
+			<p><?php esc_html_e( 'AnimeWP Blocks を有効にすると、カルーセルや動画カードを使った見本も選べます。', 'animewp' ); ?></p>
+		<?php endif; ?>
+		<div class="animewp-onboarding__cards">
+		<?php foreach ( animewp_starters() as $key => $starter ) :
+			$pattern  = $registry->get_registered( $starter['pattern'] );
+			$record   = isset( $imports[ $key ] ) && is_array( $imports[ $key ] ) ? $imports[ $key ] : array();
+			$previous = animewp_find_starter_page( $record );
+			$featured = 'landing' === $key;
+			?>
+			<div class="card<?php echo $featured ? ' animewp-onboarding__featured' : ''; ?>">
+				<?php if ( $featured ) : ?>
+					<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/last-tide-key-art.webp' ) ); ?>" alt="">
+				<?php endif; ?>
+				<div>
+					<h3><?php echo esc_html( $starter['title'] ); ?></h3>
+					<p><?php echo esc_html( $pattern['description'] ?? '' ); ?></p>
+					<p><a target="_blank" rel="noopener" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'animewp_preview', $key, home_url( '/' ) ), 'animewp_preview_' . $key ) ); ?>"><?php esc_html_e( '見本をプレビュー', 'animewp' ); ?><span class="screen-reader-text"> — <?php echo esc_html( $starter['title'] ); ?></span> <span class="dashicons dashicons-external" aria-hidden="true"></span></a></p>
+				</div>
+				<div class="animewp-onboarding__actions">
+				<?php if ( $previous && 'trash' !== get_post_status( $previous ) ) : ?>
+					<?php if ( current_user_can( 'edit_post', $previous ) ) : ?>
+						<p><?php echo esc_html( get_the_title( $previous ) ); ?> · <?php echo esc_html( get_post_status_object( get_post_status( $previous ) )->label ?? get_post_status( $previous ) ); ?></p>
+						<a class="button button-primary" href="<?php echo esc_url( get_edit_post_link( $previous ) ); ?>"><?php esc_html_e( '作成済みのページを編集', 'animewp' ); ?></a>
+					<?php else : ?>
+						<p><?php esc_html_e( 'ページを作成済みです。編集には権限が必要です。', 'animewp' ); ?></p>
+					<?php endif; ?>
+				<?php else : ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="animewp_import_starter">
+						<input type="hidden" name="animewp_starter" value="<?php echo esc_attr( $key ); ?>">
+						<input type="hidden" name="animewp_nonce" value="<?php echo esc_attr( wp_create_nonce( 'animewp_import_starter' ) ); ?>">
+						<p><label><?php esc_html_e( 'ページ名', 'animewp' ); ?> <input type="text" name="animewp_title" maxlength="200" value="<?php echo esc_attr( $starter['title'] ); ?>" class="regular-text"></label></p>
+						<?php if ( $previous ) : ?>
+							<p><?php esc_html_e( '前に追加したページはゴミ箱にあります。復元すると下書きになります。内容を残したまま、新しい見本を追加することもできます。', 'animewp' ); ?></p>
+							<button type="submit" name="animewp_recovery" value="restore" class="button button-primary"><?php esc_html_e( '前のページを下書きへ復元', 'animewp' ); ?></button>
+							<button type="submit" name="animewp_recovery" value="new" class="button"><?php esc_html_e( '新しい下書きを追加', 'animewp' ); ?></button>
+						<?php else : ?>
+							<button type="submit" class="button button-primary"><?php esc_html_e( '下書きとして追加・開く', 'animewp' ); ?></button>
+						<?php endif; ?>
+					</form>
+				<?php endif; ?>
+				</div>
+			</div>
+		<?php endforeach; ?>
+		</div>
+		<details>
 			<summary><?php esc_html_e( '編集画面を日本語で表示するには', 'animewp' ); ?></summary>
 			<p><?php esc_html_e( '「設定 → 一般 → サイトの言語」と「ユーザー → プロフィール → 言語」を日本語にします。', 'animewp' ); ?></p>
 		</details>
-		<h2><?php esc_html_e( '見本のページ', 'animewp' ); ?></h2>
-		<?php if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'animewp/carousel' ) ) : ?>
-			<p><?php esc_html_e( 'AnimeWP Blocks を有効にすると、キービジュアル・映像・キャラクターを含む見本ページとスタイル見本も追加できます。', 'animewp' ); ?></p>
-		<?php endif; ?>
-		<div class="animewp-onboarding__cards">
-		<?php foreach ( animewp_starters() as $key => $starter ) : ?>
-		<div class="card">
-			<h2><?php echo esc_html( $starter['title'] ); ?></h2>
-			<p><a class="button" target="_blank" rel="noopener" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'animewp_preview', $key, home_url( '/' ) ), 'animewp_preview_' . $key ) ); ?>"><?php esc_html_e( '見本をプレビュー', 'animewp' ); ?></a></p>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="animewp_import_starter">
-				<input type="hidden" name="animewp_starter" value="<?php echo esc_attr( $key ); ?>">
-				<?php wp_nonce_field( 'animewp_import_starter', 'animewp_nonce' ); ?>
-				<p><label><?php esc_html_e( 'ページ名', 'animewp' ); ?> <input type="text" name="animewp_title" maxlength="200" value="<?php echo esc_attr( $starter['title'] ); ?>" class="regular-text"></label></p>
-				<?php
-				$imports = get_option( 'animewp_starter_imports_v1', array() );
-				$record  = isset( $imports[ $key ] ) && is_array( $imports[ $key ] ) ? $imports[ $key ] : array();
-				$previous = animewp_find_starter_page( $record );
-				if ( $previous && 'trash' === get_post_status( $previous ) ) :
-				?>
-					<p><?php esc_html_e( '前に追加したページはゴミ箱にあります。復元すると下書きになります。内容を残したまま、新しい見本を追加することもできます。', 'animewp' ); ?></p>
-					<button type="submit" name="animewp_recovery" value="restore" class="button button-primary"><?php esc_html_e( '前のページを下書きへ復元', 'animewp' ); ?></button>
-					<button type="submit" name="animewp_recovery" value="new" class="button"><?php esc_html_e( '新しい下書きを追加', 'animewp' ); ?></button>
-				<?php else : ?>
-					<?php submit_button( __( '下書きとして追加・開く', 'animewp' ), 'primary', 'submit', false ); ?>
-				<?php endif; ?>
-			</form>
-		</div>
-		<?php endforeach; ?>
-		</div>
 		<p><?php esc_html_e( '書体・色・CSS変数による細かな調整は、テーマフォルダー内の docs/customizing.md にまとめています。', 'animewp' ); ?></p>
 	</div>
 	<?php
@@ -289,7 +333,32 @@ function animewp_starter_preview() {
 	$header  = do_blocks( '<!-- wp:template-part ' . wp_json_encode( array( 'slug' => $header_slug, 'theme' => 'animewp', 'tagName' => 'header' ) ) . ' /-->' );
 	$content = do_blocks( animewp_pattern_content( $starters[ $key ]['pattern'] ) );
 	$footer  = do_blocks( '<!-- wp:template-part ' . wp_json_encode( array( 'slug' => $footer_slug, 'theme' => 'animewp', 'tagName' => 'footer' ) ) . ' /-->' );
-	?><!doctype html><html <?php language_attributes(); ?>><head><title><?php echo esc_html( get_bloginfo( 'name' ) . ' — ' . __( '見本のプレビュー', 'animewp' ) ); ?></title><meta charset="<?php bloginfo( 'charset' ); ?>"><meta name="viewport" content="width=device-width, initial-scale=1"><?php wp_head(); ?></head><body <?php body_class(); ?>><?php wp_body_open(); ?><div class="wp-site-blocks"><?php echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?><main id="animewp-main" class="wp-block-group animewp-preview-main"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?></main><?php echo $footer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?></div><?php wp_footer(); ?></body></html><?php
+	$show_title = 'default' === $starters[ $key ]['template'];
+	?>
+	<!doctype html>
+	<html <?php language_attributes(); ?>>
+	<head>
+		<meta charset="<?php bloginfo( 'charset' ); ?>">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title><?php echo esc_html( get_bloginfo( 'name' ) . ' — ' . __( '見本のプレビュー', 'animewp' ) ); ?></title>
+		<?php wp_head(); ?>
+	</head>
+	<body <?php body_class(); ?>>
+	<?php wp_body_open(); ?>
+	<div class="wp-site-blocks">
+		<?php echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?>
+		<main id="animewp-main" class="wp-block-group animewp-preview-main animewp-main has-global-padding is-layout-constrained<?php echo $show_title ? '' : ' animewp-main--landing'; ?>">
+			<?php if ( $show_title ) : ?>
+				<h1 class="wp-block-post-title"><?php echo esc_html( $starters[ $key ]['title'] ); ?></h1>
+			<?php endif; ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?>
+		</main>
+		<?php echo $footer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered trusted theme blocks. ?>
+	</div>
+	<?php wp_footer(); ?>
+	</body>
+	</html>
+	<?php
 	exit;
 }
 add_action( 'template_redirect', 'animewp_starter_preview' );

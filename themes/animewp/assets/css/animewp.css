@@ -27,18 +27,35 @@
   box-sizing: border-box;
   border-bottom: 1px solid var(--animewp-line);
 }
-.animewp-brand { flex-shrink: 0; }
-.animewp-brand .wp-block-site-logo { line-height: 0; }
-.animewp-brand .wp-block-site-title { margin-block: 0; }
-.animewp-header .wp-block-navigation { margin: 0; flex: 1; }
+.animewp-brand { min-width: 0; max-width: 100%; }
+.animewp-brand .wp-block-site-logo { line-height: 0; flex-shrink: 0; }
+.animewp-brand .wp-block-site-title { min-width: 0; margin-block: 0; }
+.animewp-header nav.wp-block-navigation { margin: 0; flex: 1; }
+/* Core sets navigation anchors to display:block. Center the label inside its
+ * touch target, including Page List links and the mobile menu icons. */
+.animewp-header a,
+.animewp-footer-inner .wp-block-site-title a,
+:is(.animewp-header, .animewp-footer-inner) .wp-block-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
 .animewp-header .wp-block-navigation a { text-decoration: none; }
-.animewp-header .wp-block-navigation a:hover { text-decoration: underline; }
+:is(.animewp-header, .animewp-footer-inner) .wp-block-navigation a:is(:hover, :focus-visible, [aria-current="page"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
 .animewp-header .wp-block-navigation__responsive-container-open,
-.animewp-header .wp-block-navigation__responsive-container-close { min-width: 44px; min-height: 44px; }
+.animewp-header .wp-block-navigation__responsive-container-close {
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.animewp-header .wp-block-navigation__responsive-container-close svg { margin: auto; }
 .animewp-main { padding-block: clamp(40px, 6vw, 88px); margin-block-start: 0; }
 .animewp-main--landing { padding-block: 0; }
-.animewp-entry-heading { padding-block-end: 32px; }
-.animewp-entry-heading .wp-block-post-title { margin-block-end: 24px; }
 .animewp-main .wp-block-post-content { min-width: 0; }
 .animewp-main .wp-block-post-content > :where(h2, h3, h4) { margin-block-start: 2em; }
 .animewp-main .post-password-form input { padding: 10px; min-height: 44px; box-sizing: border-box; }
@@ -96,6 +113,7 @@
 .animewp-character-card .wp-block-details p { font-size: 0.875rem; }
 .animewp-character-card img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; width: 100%; }
 .is-style-animewp-portrait img { aspect-ratio: 3 / 4; object-fit: contain; background: var(--animewp-surface); }
+:where(.is-style-animewp-portrait-crop) img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; width: 100%; }
 .is-style-animewp-details > summary { cursor: pointer; padding-block: 10px; min-height: 24px; font-weight: 600; }
 .is-style-animewp-details[open] > summary { margin-bottom: 16px; }
 /* Typography, colors, spacing and borders of text/section styles: styles/text, styles/sections. */
@@ -138,10 +156,9 @@
 .animewp-comments .comment-form-cookies-consent { display: flex; align-items: start; gap: 8px; }
 .animewp-main .wp-block-search__button { margin-inline-start: 12px; }
 .animewp-footer { border-top: 1px solid var(--animewp-line); padding-block: 48px; margin-block-start: 0; }
-.animewp-footer-inner { display: flex; flex-wrap: wrap; align-items: start; gap: 24px 48px; }
-.animewp-footer-inner .wp-block-site-tagline { flex-basis: 100%; font-size: 0.8125rem; }
-.animewp-footer-inner .wp-block-navigation { margin-inline-start: auto; font-size: 0.8125rem; }
-.animewp-preview-main > .alignfull { margin-inline: calc(-1 * var(--wp--style--root--padding-left, 24px)); }
+.animewp-footer-inner .wp-block-site-tagline,
+.animewp-footer-inner nav.wp-block-navigation { font-size: 0.8125rem; }
+.animewp-footer-inner .wp-block-navigation__container { row-gap: 0; }
 @media (min-width: 1001px) {
   .animewp-theme .animewp-header--left,
   .animewp-theme .animewp-header--right {
@@ -172,6 +189,8 @@
 }
 @media (max-width: 781px) {
   .animewp-header { min-height: 72px; }
+  .animewp-header:has(> nav.is-responsive) { flex-wrap: nowrap; }
+  .animewp-header .animewp-brand { flex-wrap: nowrap; }
   .animewp-header .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
   .animewp-header .wp-block-navigation__responsive-container-open { display: flex; margin-inline-start: auto; }
   .animewp-header .wp-block-navigation__responsive-container.is-menu-open { padding: 28px; }
@@ -194,8 +213,7 @@
     max-inline-size: none;
     font-family: inherit;
   }
-  .animewp-footer-inner { display: block; }
-  .animewp-footer-inner .wp-block-navigation { margin-block-start: 24px; }
+  .animewp-footer-inner > nav.wp-block-navigation { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   :where(.animewp-theme, .editor-styles-wrapper) { scroll-behavior: auto; }
@@ -208,7 +226,7 @@
   --animewp-focus: var(--wp--preset--color--accent, #262626);
 }
 :where(.animewp-theme, .editor-styles-wrapper) :focus-visible { box-shadow: 0 0 0 2px var(--wp--preset--color--base, #fff); }
-.animewp-header a, .animewp-footer-links a, .animewp-page-top a { display: inline-flex; align-items: center; min-height: 44px; }
+.animewp-footer-links a, .animewp-page-top a { display: inline-flex; align-items: center; min-height: 44px; }
 /* The glass header, and any header set to Position: Sticky in the Site Editor, stays at the top.
  * Core puts sticky on the inner group, which cannot stick inside a wrapper of its own height. */
 header.wp-block-template-part:is(:has(.animewp-header--glass), :has(> .is-position-sticky)) { position: sticky; top: var(--animewp-sticky-admin-offset, var(--wp-admin--admin-bar--height, 0px)); z-index: 25; }
@@ -431,6 +449,7 @@ html:has(header.wp-block-template-part :is(.animewp-header--glass, .is-position-
  * (a 2.0.3 dark footer would otherwise turn gray). With an image, the dim setting applies. */
 .animewp-footer-official:not(:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background)) > .wp-block-cover__background { opacity: 1 !important; }
 /* Footers with their own background start right after the page; the site's block gap would show as a strip of page background. */
+.animewp-main--landing + footer.wp-block-template-part:has(> .animewp-footer),
 footer.wp-block-template-part:has(> :is(.animewp-footer-official, .animewp-footer-visual)) { margin-block-start: 0; }
 .animewp-footer-official > .wp-block-cover__inner-container {
   width: 100%;

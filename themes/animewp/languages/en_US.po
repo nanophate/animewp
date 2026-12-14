@@ -1,0 +1,238 @@
+# AnimeWP starter and common block controls. Sample page copy stays in Japanese.
+# Distributed under the same license as the AnimeWP theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: AnimeWP\n"
+"Language: en_US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "animewp をはじめる"
+msgstr "Start with AnimeWP"
+
+msgid "見本を選んで下書きを作成します。公開中のページやメニュー、ホームページの設定は変わりません。"
+msgstr "Choose a starter to create a draft. Your published pages, menus and homepage settings stay the same."
+
+msgid "本文を編集"
+msgstr "Edit the page"
+
+msgid "「リスト表示」から区画を選び、作品名・画像・放送情報を差し替えます。LPの作品名はページ名とは別に編集できます。"
+msgstr "Use List View to select a section and replace the Japanese sample text, images and schedule. The hero heading is separate from the page title."
+
+msgid "サイトを整える"
+msgstr "Customize the site"
+
+msgid "配色と書体"
+msgstr "Colors and typography"
+
+msgid "作品LPのヘッダー"
+msgstr "Landing page header"
+
+msgid "共通メニュー"
+msgstr "Site navigation"
+
+msgid "公開前に確認"
+msgstr "Check before publishing"
+
+msgid "スマートフォンでも見出しと画像を確認し、ボタンとメニューのリンク先を試します。"
+msgstr "Preview headings and images on mobile and test each button and menu link."
+
+#, php-format
+msgid "公開後にホームページとして使う場合は、%sで固定ページを選びます。"
+msgstr "After publishing, set your homepage in %s."
+
+msgid "表示設定"
+msgstr "Reading Settings"
+
+msgid "見本のページ"
+msgstr "Starter pages"
+
+msgid "AnimeWP Blocks を有効にすると、カルーセルや動画カードを使った見本も選べます。"
+msgstr "Activate AnimeWP Blocks for more starters with carousels and video cards."
+
+msgid "見本をプレビュー"
+msgstr "Preview starter"
+
+msgid "見本のプレビュー"
+msgstr "Starter preview"
+
+msgid "ページ名"
+msgstr "Page title"
+
+msgid "下書きとして追加・開く"
+msgstr "Create and edit draft"
+
+msgid "作成済みのページを編集"
+msgstr "Edit existing page"
+
+msgid "ページを作成済みです。編集には権限が必要です。"
+msgstr "This starter already has a page. You need permission to edit it."
+
+msgid "前に追加したページはゴミ箱にあります。復元すると下書きになります。内容を残したまま、新しい見本を追加することもできます。"
+msgstr "The previous page is in the Trash. Restore it as a draft or start a new draft and keep the previous page in the Trash."
+
+msgid "前のページを下書きへ復元"
+msgstr "Restore as draft"
+
+msgid "新しい下書きを追加"
+msgstr "Create a new draft"
+
+msgid "編集画面を日本語で表示するには"
+msgstr "How to edit in Japanese"
+
+msgid "「設定 → 一般 → サイトの言語」と「ユーザー → プロフィール → 言語」を日本語にします。"
+msgstr "Select Japanese under Settings → General → Site Language and Users → Profile → Language."
+
+msgid "書体・色・CSS変数による細かな調整は、テーマフォルダー内の docs/customizing.md にまとめています。"
+msgstr "The Japanese guide in the theme folder (docs/customizing.md) covers fonts, colors and CSS variables."
+
+msgid "この操作を行う権限がありません。"
+msgstr "You do not have permission to perform this action."
+
+msgid "この見本を追加できません。"
+msgstr "This starter is unavailable."
+
+msgid "追加処理を実行中です。少し待ってから、もう一度お試しください。"
+msgstr "Another import is in progress. Try again in a moment."
+
+msgid "ページを復元できませんでした。ゴミ箱から状態を確認してください。"
+msgstr "Could not restore the page. Check its status in the Trash."
+
+msgid "前のページはゴミ箱にあります。「animewp をはじめる」で復元または新しい下書きを選んでください。"
+msgstr "The previous page is in the Trash. Open Start with AnimeWP to restore it or create a new draft."
+
+msgid "導入記録を保存できませんでした。ページはまだ作成していません。"
+msgstr "Could not save the import record. No page was created."
+
+msgid "見本を読み込めませんでした。テーマのファイルを確認してください。"
+msgstr "Could not load the starter. Check the theme files."
+
+msgid "プレビューを開けません。管理画面から開き直してください。"
+msgstr "Could not open this preview. Reopen it from Start with AnimeWP."
+
+msgid "イラストで魅せる作品LP"
+msgstr "Illustrated landing page"
+
+msgid "見本ページ：イラストで魅せる作品LP"
+msgstr "Starter page · Illustrated landing page"
+
+msgid "架空の作品「潮の残響」の1ページサイト。画像、各話紹介、放送表、最新の投稿を標準ブロックだけで編集できます。"
+msgstr "A complete one-page site for the fictional series The Last Tide. Edit the artwork, episode guide, schedule and latest posts with built-in WordPress blocks."
+
+msgid "作品紹介 — テーマだけで作る"
+msgstr "Series overview"
+
+msgid "見本ページ：テーマだけで作る"
+msgstr "Starter page · Series overview"
+
+msgid "補助プラグインなしで使える区画だけで組んだ作品紹介ページ。"
+msgstr "Start with a simple title, story, character grid and credits. No plugin required."
+
+msgid "作品紹介 — シンプル"
+msgstr "Series with carousels"
+
+msgid "見本ページ：シンプル"
+msgstr "Starter page · Series with carousels"
+
+msgid "動きのない白黒の作品紹介ページ。すべての区画を含みます。"
+msgstr "A monochrome layout with a slideshow, trailers and cast profiles. Uses AnimeWP Blocks."
+
+msgid "作品紹介 — ぼかしから現れる"
+msgstr "Soft focus"
+
+msgid "見本ページ：ぼかしから現れる"
+msgstr "Starter page · Soft focus"
+
+msgid "同じ区画が、ぼかしから鮮明になりながら順に現れます。タイトルは1文字ずつ表示されます。"
+msgstr "Sections come into focus as you scroll. The title appears letter by letter. Uses AnimeWP Blocks."
+
+msgid "作品紹介 — 花びらが舞う"
+msgstr "Drifting petals"
+
+msgid "見本ページ：花びらが舞う"
+msgstr "Starter page · Drifting petals"
+
+msgid "同じ区画に、ゆっくり浮かぶ花びらとパララックスを加えた見本です。"
+msgstr "Floating petals and parallax add movement to the series page. Uses AnimeWP Blocks."
+
+msgid "スタイル見本"
+msgstr "Style guide"
+
+msgid "スタイル見本：すべての部品と動き"
+msgstr "Style guide · Blocks and motion"
+
+msgid "テキストスタイル、区画のスタイル、ボタン、カルーセルの操作、モーションを一覧できます。デザインを変えた後の確認にも使えます。"
+msgstr "Compare typography, sections, buttons, carousels and animations. Uses AnimeWP Blocks."
+
+msgid "お問い合わせ"
+msgstr "Contact"
+
+msgid "お問い合わせのページ"
+msgstr "Starter page · Contact"
+
+msgid "問い合わせ窓口・よくあるご質問・フォームの置き場所をまとめた固定ページです。メールアドレスと文面を差し替えてください。"
+msgstr "Add your contact details, email link and FAQ. Includes space for a form."
+
+msgid "ご利用について"
+msgstr "Site policies"
+
+msgid "ご利用についてのページ"
+msgstr "Starter page · Site policies"
+
+msgid "著作権・画像の利用・リンク・推奨環境・個人情報・免責事項をまとめた固定ページです。運営の実情に合わせて内容を確認してください。"
+msgstr "Adapt the sample copyright, image use, privacy and disclaimer text to your site."
+
+msgid "AnimeWP パーツ"
+msgstr "AnimeWP parts"
+
+msgid "LPのメイン画像とボタン"
+msgstr "Landing page hero"
+
+msgid "作品名と2つのボタンを重ねたカバーです。画像を置き換え、ボタンのリンク先をページに合わせます。"
+msgstr "A cover with a headline and two buttons. Replace the image and set each button’s destination."
+
+msgid "英語＋日本語の見出し"
+msgstr "Bilingual heading"
+
+msgid "作品名や各セクションの英語見出しに日本語の補助見出しを添えます。"
+msgstr "Pair an English heading with a Japanese label."
+
+msgid "作品紹介：画像と文章の2列"
+msgstr "Image and introduction"
+
+msgid "画像・見出し・本文・ボタンを左右に並べる組み合わせ。"
+msgstr "Put a heading, copy and button beside an image."
+
+msgid "各話紹介：開閉できるカード"
+msgstr "Episode details"
+
+msgid "タイトルを押すと本文を開ける各話用カード1件。"
+msgstr "Let visitors expand an episode title to read its synopsis."
+
+msgid "キャラクター紹介カード1人分"
+msgstr "Character card"
+
+msgid "画像・名前・CV・紹介文を1枚に。フレーズや段落も自由に追加できます。"
+msgstr "A portrait, character name, voice actor and short biography."
+
+msgid "キャラクター紹介：人数に合わせて折り返す一覧"
+msgstr "Character grid"
+
+msgid "カードを複製して人数を増やすと、自動で次の行に並びます。追加のプラグインは不要です。"
+msgstr "Duplicate a profile to add a character. Cards wrap automatically."
+
+msgid "キャスト紹介：画像・名前・CV"
+msgstr "Cast card"
+
+msgid "画像、キャラクター名、声優名を載せるカード1件。必要なら文章も追加できます。"
+msgstr "A compact portrait with character and voice actor names."
+
+msgid "放送・配信の日時一覧"
+msgstr "Broadcast schedule"
+
+msgid "放送局・配信サービス・開始日時を編集できる情報表。"
+msgstr "An editable table for channels, streaming services and dates."
+
+msgid "animewp：人物を上寄せで切り抜く"
+msgstr "AnimeWP · Top-aligned portrait"

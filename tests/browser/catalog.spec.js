@@ -19,10 +19,10 @@ async function ready( page, editor ) {
 	await page.waitForFunction( () => window.wp?.data?.select( 'core/block-editor' )?.getBlockCount() > 0 );
 }
 
-test( 'all 75 insertable patterns and eight blocks reach Gutenberg; two Query Loops stay internal', async ( { page } ) => {
+test( 'all 77 insertable patterns and eight blocks reach Gutenberg; two Query Loops stay internal', async ( { page } ) => {
 	const catalog = fixtures().catalog;
 	const expected = Object.values( catalog ).flatMap( ( groups ) => groups.flatMap( ( group ) => group.names ) );
-	expect( expected ).toHaveLength( 43 + 19 + 13 + 2 );
+	expect( expected ).toHaveLength( 44 + 20 + 13 + 2 );
 	expect( new Set( expected ).size ).toBe( expected.length );
 	await login( page );
 	const editor = new Editor( { page } );

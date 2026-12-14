@@ -66,6 +66,51 @@
       "modifications": "Authored for this kit; replace with licensed project materials before launch"
     },
     {
+      "path": "assets/images/last-tide-key-art.webp",
+      "mime": "image/webp",
+      "bytes": 164756,
+      "sha256": "4d73ffdc0085f2d71dd089c396b45eb0a497503e11a192c5e800e0f90d994239",
+      "license": "GPL-2.0-or-later",
+      "source": "Original AI-generated sample art for the fictional series The Last Tide",
+      "modifications": "Cropped and encoded as WebP for the editable landing page"
+    },
+    {
+      "path": "assets/images/last-tide-mara.webp",
+      "mime": "image/webp",
+      "bytes": 110958,
+      "sha256": "68beea01f341de6cca6c9a4d1e8278f61d1f0830acb4c344616c51d218a71ed5",
+      "license": "GPL-2.0-or-later",
+      "source": "Original AI-generated sample art for the fictional series The Last Tide",
+      "modifications": "Cropped and encoded as WebP for the editable landing page"
+    },
+    {
+      "path": "assets/images/last-tide-mira.webp",
+      "mime": "image/webp",
+      "bytes": 83750,
+      "sha256": "f4874b79be9ac495f38bacc479343198c4673ded98fc47b0b99cbcc2f4228a2e",
+      "license": "GPL-2.0-or-later",
+      "source": "Original AI-generated sample art for the fictional series The Last Tide",
+      "modifications": "Cropped and encoded as WebP for the editable landing page"
+    },
+    {
+      "path": "assets/images/last-tide-radio-room.webp",
+      "mime": "image/webp",
+      "bytes": 200946,
+      "sha256": "5d391514525301f5dc574a0a3a4f29b28ab7d5eae539f9d20be5d2859793ccbf",
+      "license": "GPL-2.0-or-later",
+      "source": "Original AI-generated sample art for the fictional series The Last Tide",
+      "modifications": "Cropped and encoded as WebP for the editable landing page"
+    },
+    {
+      "path": "assets/images/last-tide-ren.webp",
+      "mime": "image/webp",
+      "bytes": 70232,
+      "sha256": "9482cd627834e0cb6aaea5162eccd838611e31e2da8d3b22ddf7a4ad3180b997",
+      "license": "GPL-2.0-or-later",
+      "source": "Original AI-generated sample art for the fictional series The Last Tide",
+      "modifications": "Cropped and encoded as WebP for the editable landing page"
+    },
+    {
       "path": "screenshot.png",
       "mime": "image/png",
       "bytes": 148539,

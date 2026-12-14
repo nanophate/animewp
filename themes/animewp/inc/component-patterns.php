@@ -55,6 +55,15 @@ function animewp_component_catalog(): array {
 			'category' => 'animewp-layout-parts',
 			'width' => 1200,
 		),
+		'part-landing-hero' => array(
+			'title' => __( 'LPのメイン画像とボタン', 'animewp' ),
+			'description' => __( '作品名と2つのボタンを重ねたカバーです。画像を置き換え、ボタンのリンク先をページに合わせます。', 'animewp' ),
+			'source' => 'animewp/page-landing',
+			'path' => array( 0 ),
+			'block' => 'core/cover',
+			'category' => 'animewp-layout-parts',
+			'width' => 1280,
+		),
 		'part-intro-image-text' => array(
 			'title' => __( '作品紹介：画像と文章の2列', 'animewp' ),
 			'description' => __( '画像・見出し・本文・ボタンを左右に並べる組み合わせ。', 'animewp' ),
@@ -538,3 +547,60 @@ function animewp_register_component_patterns(): void {
 	}
 }
 add_action( 'init', 'animewp_register_component_patterns', 25 );
+
+/** Collect the parts people can build with directly from the Blocks inserter. */
+function animewp_component_variations(): array {
+	$keywords = array(
+		'part-landing-hero'          => array( 'hero', 'landing page', 'CTA', 'カバー', 'キービジュアル' ),
+		'part-heading-pair'           => array( 'heading', '見出し' ),
+		'part-intro-image-text'       => array( 'image text', '作品紹介' ),
+		'part-episode-details'        => array( 'episode', 'accordion', '各話' ),
+		'part-character-static-card' => array( 'character', 'profile', 'キャラクター', '人物' ),
+		'part-character-static-list' => array( 'character grid', 'キャラクター', '人物一覧' ),
+		'part-cast-simple-card'       => array( 'cast', 'voice actor', 'キャスト', '声優' ),
+		'part-onair-table'            => array( 'broadcast', 'schedule', '放送', '配信' ),
+	);
+	$registry = WP_Block_Patterns_Registry::get_instance();
+	$parts    = array();
+	foreach ( $keywords as $slug => $terms ) {
+		$pattern = $registry->get_registered( 'animewp/' . $slug );
+		if ( ! $pattern ) {
+			continue;
+		}
+		$parts[] = array(
+			'name'          => 'animewp-' . $slug,
+			'title'         => $pattern['title'],
+			'description'   => $pattern['description'],
+			'content'       => $pattern['content'],
+			'viewportWidth' => $pattern['viewportWidth'],
+			'keywords'      => array_merge( array( 'animewp' ), $terms ),
+		);
+	}
+	return $parts;
+}
+
+function animewp_component_block_category( array $categories ): array {
+	$categories[] = array(
+		'slug'  => 'animewp-parts',
+		'title' => __( 'AnimeWP パーツ', 'animewp' ),
+	);
+	return $categories;
+}
+add_filter( 'block_categories_all', 'animewp_component_block_category' );
+
+function animewp_enqueue_component_variations(): void {
+	$parts = wp_json_encode( animewp_component_variations(), JSON_HEX_TAG );
+	if ( ! $parts ) {
+		return;
+	}
+	$handle = 'animewp-component-variations';
+	wp_enqueue_script(
+		$handle,
+		get_theme_file_uri( 'assets/js/component-variations.js' ),
+		array( 'wp-blocks', 'wp-dom-ready' ),
+		wp_get_theme()->get( 'Version' ),
+		true
+	);
+	wp_add_inline_script( $handle, 'window.animewpComponentVariations = ' . $parts . ';', 'before' );
+}
+add_action( 'enqueue_block_editor_assets', 'animewp_enqueue_component_variations' );

@@ -35,13 +35,16 @@ const LOOKS = {
 	},
 };
 
-module.exports = ( { b, image, poster } ) => {
+module.exports = ( { b, image, poster }, { fullPage = false } = {} ) => {
 	const motion = ( value ) => ( value ? { animewpMotion: value } : {} );
 	const label = ( text, extra = {} ) => b( 'core/paragraph', { content: text, className: 'is-style-animewp-label', ...extra } );
 	const caption = ( text, extra = {} ) => b( 'core/paragraph', { content: text, className: 'is-style-animewp-caption', ...extra } );
 	const paragraph = ( text, extra = {} ) => b( 'core/paragraph', { content: text, ...extra } );
 	const buttons = ( items, extra = {} ) =>
-		b( 'core/buttons', extra, items.map( ( [ text, outline ] ) => b( 'core/button', { text, url: '#', className: outline ? 'is-style-outline' : undefined } ) ) );
+		b( 'core/buttons', extra, items.map( ( [ text, outline, url = '#' ] ) => b( 'core/button', { text, url, className: outline ? 'is-style-outline' : undefined } ) ) );
+	// Standalone patterns demonstrate links to supply. Complete landing pages
+	// only include actions with a real destination in the same document.
+	const exampleButtons = ( ...args ) => fullPage ? [] : [ buttons( ...args ) ];
 
 	/** A section title: large Latin word + small Japanese label. */
 	const sectionTitle = ( latin, japanese, look, align ) =>
@@ -53,7 +56,7 @@ module.exports = ( { b, image, poster } ) => {
 	// One width per section: titles and content share the theme's wide size
 	// (Styles → Layout), so every section starts at the same left edge.
 	const section = ( inner, look, extra = {} ) =>
-		b( 'core/group', { align: 'full', tagName: 'section', style: { spacing: { padding: SECTION_PADDING } }, layout: { type: 'constrained', contentSize: 'var(--wp--style--global--wide-size)' }, ...extra }, inner );
+		b( 'core/group', { align: 'full', tagName: 'section', style: { spacing: { padding: SECTION_PADDING, margin: fullPage ? { top: '0' } : undefined } }, layout: { type: 'constrained', contentSize: 'var(--wp--style--global--wide-size)' }, ...extra }, inner );
 
 	// Decorations sit behind the content, except over full-bleed images (layer: front).
 	const petals = ( look, layer = 'behind' ) =>
@@ -66,11 +69,11 @@ module.exports = ( { b, image, poster } ) => {
 			: [];
 
 	const keyVisual = ( look = 'plain' ) => {
-		const slide = ( file, catchphrase ) =>
+		const slide = ( file, catchphrase, level ) =>
 			b( 'core/cover', { url: image( file ), dimRatio: 0, isDark: false, minHeight: 86, minHeightUnit: 'vh', contentPosition: 'bottom left', style: { spacing: { padding: { top: 'var:preset|spacing|60', right: EDGE, bottom: 'var:preset|spacing|60', left: EDGE } } } }, [
 				b( 'core/group', { layout: { type: 'constrained', contentSize: '36rem', justifyContent: 'left' }, className: 'is-style-animewp-glass', ...motion( LOOKS[ look ].section ) }, [
 					label( 'TV ANIMATION' ),
-					b( 'core/heading', { content: '作品タイトル', level: 1, className: 'is-style-animewp-display', ...motion( LOOKS[ look ].title ) } ),
+					b( 'core/heading', { content: '作品タイトル', level, fontSize: level === 2 ? 'xx-large' : undefined, className: 'is-style-animewp-display', ...motion( LOOKS[ look ].title ) } ),
 					b( 'core/paragraph', { content: catchphrase, className: 'is-style-animewp-catchphrase' } ),
 					caption( '2026年10月 放送開始' ),
 				] ),
@@ -78,8 +81,8 @@ module.exports = ( { b, image, poster } ) => {
 		return b( 'core/group', { align: 'full', layout: { type: 'default' }, style: { spacing: { padding: { top: '0', bottom: '0' } } } }, [
 			...petals( look, 'front' ),
 			b( 'animewp/carousel', { label: 'キービジュアル', align: 'full', effect: 'fade', autoplay: 7, navStyle: 'none', dotStyle: 'numbers', style: { spacing: { blockGap: '0' } } }, [
-				slide( 'animewp-key-visual-a.svg', '物語が、そっと動き出す。' ),
-				slide( 'animewp-key-visual-b.svg', 'ここから、新しい景色へ。' ),
+				slide( 'animewp-key-visual-a.svg', '物語が、そっと動き出す。', 1 ),
+				slide( 'animewp-key-visual-b.svg', 'ここから、新しい景色へ。', 2 ),
 			] ),
 		] );
 	};
@@ -93,7 +96,7 @@ module.exports = ( { b, image, poster } ) => {
 					b( 'core/heading', { content: '作品について', className: 'is-style-animewp-display', level: 2 } ),
 					b( 'core/paragraph', { content: '作品の世界と、物語の入口を短く伝えます。ここでは見出し・リード文・本文がそれぞれ独立したブロックです。', className: 'is-style-animewp-lead' } ),
 					paragraph( '書体や字間は「スタイル → ブロック」の各テキストスタイルでまとめて変えられます。' ),
-					buttons( [ [ 'ストーリーを読む', true ] ] ),
+					buttons( [ [ 'ストーリーを読む', true, '#story' ] ] ),
 				] ),
 			] ),
 		], look, { anchor: 'introduction' } );
@@ -217,7 +220,7 @@ module.exports = ( { b, image, poster } ) => {
 					label( kind ),
 					b( 'core/heading', { content: song, level: 3 } ),
 					caption( 'アーティスト名' ),
-					buttons( [ [ '配信サイトで聴く', true ] ] ),
+					...exampleButtons( [ [ '配信サイトで聴く', true ] ] ),
 				] ),
 			] );
 		return section( [
@@ -242,7 +245,7 @@ module.exports = ( { b, image, poster } ) => {
 					],
 				} ),
 				caption( '※放送・配信日時は変更になる場合があります。' ),
-				buttons( [ [ '配信サービス一覧', false ] ] ),
+				...exampleButtons( [ [ '配信サービス一覧', false ] ] ),
 			] ),
 		], look, { anchor: 'onair' } );
 
@@ -250,7 +253,7 @@ module.exports = ( { b, image, poster } ) => {
 		section( [
 			sectionTitle( 'News', 'お知らせ', look ),
 			b( 'core/pattern', { slug: 'animewp/news-latest' } ),
-			buttons( [ [ 'お知らせ一覧', true ] ], { layout: { type: 'flex', justifyContent: 'right' } } ),
+			...exampleButtons( [ [ 'お知らせ一覧', true ] ], { layout: { type: 'flex', justifyContent: 'right' } } ),
 		], look, { anchor: 'news' } );
 
 	const closing = ( look = 'plain' ) =>
@@ -259,7 +262,10 @@ module.exports = ( { b, image, poster } ) => {
 			b( 'core/group', { layout: { type: 'flex', orientation: 'vertical', justifyContent: 'center' }, ...motion( LOOKS[ look ].section ) }, [
 				label( 'COMING SOON', { align: 'center' } ),
 				b( 'core/heading', { content: '物語のつづきは、<br>放送で。', level: 2, className: 'is-style-animewp-display', fontSize: 'xx-large', textAlign: 'center' } ),
-				buttons( [ [ '公式SNSをフォロー', false ], [ '放送情報', true ] ], { layout: { type: 'flex', justifyContent: 'center' } } ),
+				buttons(
+					fullPage ? [ [ '放送・配信を見る', true, '#onair' ], [ 'お知らせ', true, '#news' ] ] : [ [ '公式SNSをフォロー', false ], [ '放送情報', true ] ],
+					{ layout: { type: 'flex', justifyContent: 'center' } }
+				),
 			] ),
 		], look, { className: 'is-style-animewp-contrast' } );
 
