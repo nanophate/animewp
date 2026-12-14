@@ -13,7 +13,8 @@ require_once __DIR__ . '/inc/distribution-updater.php';
 
 function animewp_setup() {
 	load_theme_textdomain( 'animewp', get_template_directory() . '/languages' );
-	// Block template canvas renders the document title.
+	// Use Core's document title on custom starter previews as well as the template canvas.
+	add_theme_support( 'title-tag' );
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
@@ -109,12 +110,14 @@ function animewp_register_examples() {
 			}
 		}
 		ob_start();
-		include $file;
+		// Generated examples return translatable labels. Keep file headers as
+		// a fallback for child themes that still supply markup-only examples.
+		$labels = include $file;
 		register_block_pattern(
 			$data['slug'],
 			array(
-				'title'         => translate( $data['title'], 'animewp' ),
-				'description'   => translate( $data['description'], 'animewp' ),
+				'title'         => $labels['title'] ?? $data['title'],
+				'description'   => $labels['description'] ?? $data['description'],
 				'categories'    => array_filter( array_map( 'trim', explode( ',', $data['categories'] ) ) ),
 				'content'       => ob_get_clean(),
 				'viewportWidth' => (int) $data['viewport'] ? (int) $data['viewport'] : 1280,

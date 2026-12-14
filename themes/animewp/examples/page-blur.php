@@ -350,3 +350,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '見本ページ：ぼかしから現れる', 'animewp' ),
+	'description' => __( '同じ区画が、ぼかしから鮮明になりながら順に現れます。タイトルは1文字ずつ表示されます。', 'animewp' ),
+);

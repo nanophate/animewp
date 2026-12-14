@@ -148,3 +148,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- wp:paragraph {"className":"is-style-animewp-caption"} -->
 <p class="is-style-animewp-caption">制定日：2026年10月1日</p>
 <!-- /wp:paragraph -->
+<?php
+return array(
+	'title'       => __( 'ご利用についてのページ', 'animewp' ),
+	'description' => __( '著作権・画像の利用・リンク・推奨環境・個人情報・免責事項をまとめた固定ページです。運営の実情に合わせて内容を確認してください。', 'animewp' ),
+);

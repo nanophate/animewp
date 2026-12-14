@@ -334,13 +334,22 @@ function animewp_starter_preview() {
 	$content = do_blocks( animewp_pattern_content( $starters[ $key ]['pattern'] ) );
 	$footer  = do_blocks( '<!-- wp:template-part ' . wp_json_encode( array( 'slug' => $footer_slug, 'theme' => 'animewp', 'tagName' => 'footer' ) ) . ' /-->' );
 	$show_title = 'default' === $starters[ $key ]['template'];
+	$preview_title = $starters[ $key ]['title'];
+	add_filter(
+		'document_title_parts',
+		static function () use ( $preview_title ) {
+			return array(
+				'title' => $preview_title . ' — ' . __( '見本のプレビュー', 'animewp' ),
+				'site'  => get_bloginfo( 'name', 'display' ),
+			);
+		}
+	);
 	?>
 	<!doctype html>
 	<html <?php language_attributes(); ?>>
 	<head>
 		<meta charset="<?php bloginfo( 'charset' ); ?>">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title><?php echo esc_html( get_bloginfo( 'name' ) . ' — ' . __( '見本のプレビュー', 'animewp' ) ); ?></title>
 		<?php wp_head(); ?>
 	</head>
 	<body <?php body_class(); ?>>

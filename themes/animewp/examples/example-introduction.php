@@ -43,3 +43,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '作品紹介：画像と見出し', 'animewp' ),
+	'description' => __( '画像とリード文を左右に並べる紹介の区画。', 'animewp' ),
+);

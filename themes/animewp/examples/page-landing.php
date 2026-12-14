@@ -249,3 +249,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 <!-- wp:pattern {"slug":"animewp/news-latest"} /--></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '見本ページ：イラストで魅せる作品LP', 'animewp' ),
+	'description' => __( '架空の作品「潮の残響」の1ページサイト。画像、各話紹介、放送表、最新の投稿を標準ブロックだけで編集できます。', 'animewp' ),
+);

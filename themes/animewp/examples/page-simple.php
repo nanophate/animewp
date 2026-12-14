@@ -350,3 +350,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '見本ページ：シンプル', 'animewp' ),
+	'description' => __( '動きのない白黒の作品紹介ページ。すべての区画を含みます。', 'animewp' ),
+);

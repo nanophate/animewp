@@ -54,3 +54,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:cover --></div></div>
 <!-- /wp:animewp/carousel --></div>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'キービジュアル：切り替わる画像とコピー', 'animewp' ),
+	'description' => __( 'カバー画像をフェードで切り替えるカルーセル。番号で画像を選べます。', 'animewp' ),
+);

@@ -317,3 +317,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '見本ページ：テーマだけで作る', 'animewp' ),
+	'description' => __( '補助プラグインなしで使える区画だけで組んだ作品紹介ページ。', 'animewp' ),
+);

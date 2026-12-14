@@ -386,3 +386,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '見本ページ：花びらが舞う', 'animewp' ),
+	'description' => __( '同じ区画に、ゆっくり浮かぶ花びらとパララックスを加えた見本です。', 'animewp' ),
+);

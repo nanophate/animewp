@@ -45,6 +45,7 @@ test( 'starter previews keep full-width sections inside the viewport', async ( {
 	await expect( page.locator( '.animewp-onboarding__steps' ).getByRole( 'link', { name: 'Landing page header' } ) ).toBeVisible();
 	const preview = await page.locator( 'a[href*="animewp_preview=basic"]' ).getAttribute( 'href' );
 	await page.goto( preview );
+	await expect( page ).toHaveTitle( /Series overview .*Starter preview/ );
 	const section = page.locator( 'main > .alignfull' ).first();
 	await expect( section ).toBeVisible();
 	for ( const width of [ 320, 390, 768, 1440 ] ) {

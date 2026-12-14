@@ -102,3 +102,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:columns --></div></div>
 <!-- /wp:animewp/carousel --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'キャラクター：サムネイルで切り替え', 'animewp' ),
+	'description' => __( 'イラストと紹介文。下のサムネイルで人物を切り替えます。', 'animewp' ),
+);
