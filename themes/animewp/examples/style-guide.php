@@ -472,3 +472,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:columns --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'スタイル見本：すべての部品と動き', 'animewp' ),
+	'description' => __( 'テキストスタイル、区画のスタイル、ボタン、カルーセルの操作、モーションを一覧できます。デザインを変えた後の確認にも使えます。', 'animewp' ),
+);

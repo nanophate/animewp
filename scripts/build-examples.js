@@ -59,6 +59,17 @@ function invalid( markup ) {
 	return bad;
 }
 
+// PHP translation extractors need literal strings, even for generated examples.
+const phpString = ( value ) => "'" + value.replace( /[\\']/g, "\\$&" ) + "'";
+const labels = ( example ) => [
+	'<?php',
+	'return array(',
+	"	'title'       => __( " + phpString( example.title ) + ", 'animewp' ),",
+	"	'description' => __( " + phpString( example.description ) + ", 'animewp' ),",
+	');',
+	'',
+].join( '\n' );
+
 const header = ( example, requires ) =>
 	[
 		'<?php',
@@ -112,7 +123,7 @@ for ( const example of examples ) {
 		throw new Error( example.slug + ': invalid as rendered on a site: ' + siteProblems.join( ', ' ) );
 	}
 	const file = path.join( OUT, example.slug + '.php' );
-	const content = header( example, requiredBlocks( blocks ) ) + '\n' + php + '\n';
+	const content = header( example, requiredBlocks( blocks ) ) + '\n' + php + '\n' + labels( example );
 	written.add( path.basename( file ) );
 	if ( check ) {
 		if ( ! fs.existsSync( file ) || fs.readFileSync( file, 'utf8' ) !== content ) {

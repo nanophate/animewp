@@ -8,11 +8,11 @@
 ?>
 <!-- wp:group {"layout":{"type":"default"},"className":"animewp-home-intro","align":"wide"} -->
 <div class="wp-block-group alignwide animewp-home-intro">
-<!-- wp:columns -->
-<div class="wp-block-columns">
-<!-- wp:column {"width":"45%"} -->
-<div class="wp-block-column" style="flex-basis:45%">
-<!-- wp:site-title {"level":1,"isLink":false} /-->
+<!-- wp:columns {"verticalAlignment":"center"} -->
+<div class="wp-block-columns are-vertically-aligned-center">
+<!-- wp:column {"verticalAlignment":"center","width":"45%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:45%">
+<!-- wp:site-title {"level":1,"isLink":false,"fontFamily":"animewp-serif"} /-->
 <!-- wp:site-tagline /-->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
@@ -25,7 +25,7 @@
 <!-- wp:column {"width":"55%"} -->
 <div class="wp-block-column" style="flex-basis:55%">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/animewp-key-visual-a.svg' ) ); ?>" alt="差し替え用の仮画像"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/last-tide-key-art.webp' ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

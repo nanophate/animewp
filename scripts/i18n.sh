@@ -17,6 +17,9 @@ wp i18n update-po "$dir/languages/animewp-blocks.pot" "$dir/languages"
 wp i18n make-mo "$dir/languages"
 wp i18n make-json "$dir/languages" --no-purge
 
+# The theme's starter and inserter controls use a separate PHP catalog.
+wp i18n make-mo wp-content/themes/animewp/languages
+
 # make-json does not delete catalogs left behind by removed or renamed blocks.
 python3 - <<'PY'
 import json

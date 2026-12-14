@@ -65,3 +65,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'キャスト：画像・名前・CVだけ', 'animewp' ),
+	'description' => __( '画像・キャラクター名・声優名だけのカード。人数を増やすと自動で折り返します。', 'animewp' ),
+);

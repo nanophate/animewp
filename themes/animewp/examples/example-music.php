@@ -75,3 +75,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '音楽：ジャケットと配信リンク', 'animewp' ),
+	'description' => __( 'カード2枚。ポインターを合わせると浮き上がります。', 'animewp' ),
+);

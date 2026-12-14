@@ -18,6 +18,7 @@ PACKAGES = (
     ("animewp-blocks", ROOT / "plugins/animewp-blocks", "animewp-blocks.php"),
 )
 ALLOWED_SUFFIXES = {".php", ".css", ".scss", ".js", ".json", ".html", ".svg", ".md", ".txt", ".po", ".pot", ".mo"}
+LANDING_IMAGES = tuple(f"assets/images/last-tide-{name}.webp" for name in ("key-art", "radio-room", "mira", "ren", "mara"))
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 MOTION_FILES = (
     "editor.js", "editor.asset.php", "view.js", "view.asset.php",
@@ -73,8 +74,8 @@ def build_archive(slug, source):
                 raise ValueError(f"Hidden package entry prohibited: {path}")
             if path.is_dir():
                 continue
-            theme_preview = slug == "animewp" and relative.as_posix() == "screenshot.png"
-            if not path.is_file() or (path.name != "LICENSE" and path.suffix not in ALLOWED_SUFFIXES and not theme_preview):
+            theme_image = slug == "animewp" and relative.as_posix() in ("screenshot.png", *LANDING_IMAGES)
+            if not path.is_file() or (path.name != "LICENSE" and path.suffix not in ALLOWED_SUFFIXES and not theme_image):
                 raise ValueError(f"Unexpected package entry: {path}")
             info = zipfile.ZipInfo(f"{slug}/{relative.as_posix()}", ZIP_DATE)
             info.create_system = 3
@@ -114,7 +115,11 @@ def main():
             raise ValueError("Source changed during packaging, or archive is not reproducible")
         required = [header, "LICENSE"]
         if slug == "animewp":
-            required += ["theme.json", "templates/index.html", "inc/distribution-updater.php"]
+            required += [
+                "theme.json", "templates/index.html", "inc/distribution-updater.php",
+                "examples/page-landing.php", "assets/js/component-variations.js",
+                "languages/en_US.po", "languages/en_US.mo", *LANDING_IMAGES,
+            ]
         else:
             required += plugin_installation_files(source)
         inspect_archive(data, slug, required)

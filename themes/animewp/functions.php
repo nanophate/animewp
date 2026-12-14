@@ -13,7 +13,8 @@ require_once __DIR__ . '/inc/distribution-updater.php';
 
 function animewp_setup() {
 	load_theme_textdomain( 'animewp', get_template_directory() . '/languages' );
-	// Block template canvas renders the document title.
+	// Use Core's document title on custom starter previews as well as the template canvas.
+	add_theme_support( 'title-tag' );
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
@@ -25,6 +26,28 @@ function animewp_setup() {
 	add_editor_style( array( 'assets/css/compat.css', 'assets/css/animewp.css', 'assets/css/editor.css' ) );
 }
 add_action( 'after_setup_theme', 'animewp_setup' );
+
+/** Explain the six page layouts in the Site Editor's Templates gallery. */
+function animewp_describe_templates( $templates, $query, $type ) {
+	if ( 'wp_template' !== $type ) {
+		return $templates;
+	}
+	$descriptions = array(
+		'animewp-canvas'   => __( '共通メニューとフッターの間に本文を全幅で配置します。タイトルは本文に追加します。', 'animewp' ),
+		'animewp-landing'  => __( '作品LP用。作品紹介・各話・放送予定などのページ内リンクが付いたヘッダーです。', 'animewp' ),
+		'animewp-showcase' => __( 'ページ内メニューがスクロール中も残り、最後に画像付きフッターを表示します。', 'animewp' ),
+		'animewp-left'     => __( '左にメニューを固定し、右に本文を表示します。狭い画面では上部メニューになります。', 'animewp' ),
+		'animewp-right'    => __( '右にメニューを固定し、左に本文を表示します。狭い画面では上部メニューになります。', 'animewp' ),
+		'animewp-overlay'  => __( '画面幅にかかわらず、ボタンを押すとメニューが全面に開きます。', 'animewp' ),
+	);
+	foreach ( $templates as $template ) {
+		if ( 'animewp' === $template->theme && 'theme' === $template->source && empty( $template->description ) && isset( $descriptions[ $template->slug ] ) ) {
+			$template->description = $descriptions[ $template->slug ];
+		}
+	}
+	return $templates;
+}
+add_filter( 'get_block_templates', 'animewp_describe_templates', 10, 3 );
 
 function animewp_assets() {
 	wp_enqueue_style( 'animewp-compat', get_theme_file_uri( 'assets/css/compat.css' ), array(), wp_get_theme()->get( 'Version' ) );
@@ -57,7 +80,7 @@ function animewp_register_designs() {
 	$styles = array(
 		'core/group'     => array( 'animewp-reveal' => __( 'animewp：控えめに表示', 'animewp' ), 'animewp-texture' => __( 'animewp：細い罫線のテクスチャ', 'animewp' ) ),
 		'core/details'   => array( 'animewp-details' => __( 'animewp：開閉カード', 'animewp' ) ),
-		'core/image'     => array( 'animewp-portrait' => __( 'animewp：人物画像', 'animewp' ), 'animewp-fade-start' => __( 'animewp：左端をフェード', 'animewp' ), 'animewp-fade-bottom' => __( 'animewp：下端をフェード', 'animewp' ) ),
+		'core/image'     => array( 'animewp-portrait' => __( 'animewp：人物画像', 'animewp' ), 'animewp-portrait-crop' => __( 'animewp：人物を上寄せで切り抜く', 'animewp' ), 'animewp-fade-start' => __( 'animewp：左端をフェード', 'animewp' ), 'animewp-fade-bottom' => __( 'animewp：下端をフェード', 'animewp' ) ),
 	);
 	foreach ( $styles as $block_name => $definitions ) {
 		foreach ( $definitions as $name => $label ) {
@@ -87,12 +110,14 @@ function animewp_register_examples() {
 			}
 		}
 		ob_start();
-		include $file;
+		// Generated examples return translatable labels. Keep file headers as
+		// a fallback for child themes that still supply markup-only examples.
+		$labels = include $file;
 		register_block_pattern(
 			$data['slug'],
 			array(
-				'title'         => $data['title'],
-				'description'   => $data['description'],
+				'title'         => $labels['title'] ?? $data['title'],
+				'description'   => $labels['description'] ?? $data['description'],
 				'categories'    => array_filter( array_map( 'trim', explode( ',', $data['categories'] ) ) ),
 				'content'       => ob_get_clean(),
 				'viewportWidth' => (int) $data['viewport'] ? (int) $data['viewport'] : 1280,

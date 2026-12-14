@@ -37,9 +37,14 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#">ストーリーを読む</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#story">ストーリーを読む</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '作品紹介：画像と見出し', 'animewp' ),
+	'description' => __( '画像とリード文を左右に並べる紹介の区画。', 'animewp' ),
+);

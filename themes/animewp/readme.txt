@@ -4,6 +4,10 @@ WordPress 6.6 以上 / PHP 8.0 以上
 
 単独で使えるブロックテーマです。親テーマや補助プラグインは不要です。
 外観 → animewp をはじめる、から見本のプレビューと下書き追加を選べます。
+「イラストで魅せる作品LP」は標準ブロックで作った1ページの見本です。リスト表示で各区画を選べます。
+「＋ → ブロック → AnimeWP パーツ」ではメイン画像とボタンや人物カードなど8種類を個別に追加できます。
+In English (US), use Appearance → Start with AnimeWP → Illustrated landing page → Create and edit draft.
+Use List View to edit sections and the AnimeWP parts category in the block inserter to add individual elements.
 有効化だけでは、投稿、メニュー、表示設定を変更しません。
 外観 → エディターで、ヘッダー、フッター、テンプレート、配色、書体、テキストスタイルを編集します。
 細かな調整方法は docs/customizing.md にあります。
@@ -14,6 +18,7 @@ animewp-blocks は、カルーセル、動画カード、背景レイヤー、�
 サイトエディターに保存した変更は、テーマの ZIP 更新より優先されます。
 更新前にはファイルとデータベースをバックアップし、検証環境で確認してください。
 独自の仮画像を同梱し、外部フォント・解析通信は初期状態では読み込みません。
+「潮の残響」は架空の作品で、5点の見本イラストはAIで生成したものです。
 
 == Copyright ==
 

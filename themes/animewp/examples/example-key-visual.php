@@ -39,8 +39,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <p class="is-style-animewp-label">TV ANIMATION</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":1,"className":"is-style-animewp-display"} -->
-<h1 class="wp-block-heading is-style-animewp-display">作品タイトル</h1>
+<!-- wp:heading {"className":"is-style-animewp-display","fontSize":"xx-large"} -->
+<h2 class="wp-block-heading is-style-animewp-display has-xx-large-font-size">作品タイトル</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-animewp-catchphrase"} -->
@@ -54,3 +54,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:cover --></div></div>
 <!-- /wp:animewp/carousel --></div>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'キービジュアル：切り替わる画像とコピー', 'animewp' ),
+	'description' => __( 'カバー画像をフェードで切り替えるカルーセル。番号で画像を選べます。', 'animewp' ),
+);
