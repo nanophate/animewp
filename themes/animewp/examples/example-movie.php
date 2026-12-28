@@ -44,3 +44,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <p class="has-text-align-center is-style-animewp-caption">各カードに動画のURLを設定すると再生ボタンが表示されます。再生すると動画サービスに接続します。</p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '映像：背景が切り替わる動画一覧', 'animewp' ),
+	'description' => __( '動画カードのカルーセル。背景レイヤーが表示中の映像に合わせて切り替わります。', 'animewp' ),
+);

@@ -22,6 +22,7 @@ $expected_slug_set = array(
 	'part-vertical-story-heading',
 	'part-hero-title-card',
 	'part-single-cover',
+	'part-landing-hero',
 	'part-intro-image-text',
 	'part-story-body',
 	'part-episode-details',
@@ -79,7 +80,7 @@ $actual_defined = array_keys( $catalog );
 $registered = array_values( array_filter( $expected_slug_set, static function ( $slug ) use ( $registry ) {
 	return is_array( $registry->get_registered( 'animewp/' . $slug ) );
 } ) );
-$check( 'the 43 public component slugs remain stable', $actual_defined === $expected_slug_set );
+$check( 'the 44 public component slugs remain stable', $actual_defined === $expected_slug_set );
 $check( 'every expected component is actually insertable (' . ( $available_all ? 'with' : 'without' ) . ' optional blocks), missing=' . implode( ',', array_diff( $expected_registered, $registered ) ), $registered === $expected_registered );
 // Public examples, theme layouts and companion-plugin patterns have a separate
 // inventory. Checking only derived component slugs missed examples disappearing
@@ -89,7 +90,7 @@ $expected_examples = array(
 	'example-characters', 'example-closing', 'example-credits',
 	'example-introduction', 'example-key-visual', 'example-movie',
 	'example-music', 'example-news', 'example-on-air', 'example-story',
-	'legal-page', 'page-basic', 'page-blur', 'page-drift', 'page-simple',
+	'legal-page', 'page-basic', 'page-blur', 'page-drift', 'page-landing', 'page-simple',
 	'style-guide',
 );
 $examples_requiring_plugin = array(
@@ -117,7 +118,7 @@ $check( 'all eight optional block types are registered together',
 );
 $expected_available_examples = $available_all ? $expected_examples : array_values( array_diff( $expected_examples, $examples_requiring_plugin ) );
 $actual_available_examples = array_values( array_filter( $expected_examples, static fn( $slug ) => $registry->is_registered( 'animewp/' . $slug ) ) );
-$check( 'all 19 example patterns register with correct optional dependencies',
+$check( 'all 20 example patterns register with correct optional dependencies',
 	$expected_available_examples === $actual_available_examples
 );
 $actual_theme_patterns = array_values( array_filter( $expected_theme_patterns, static fn( $slug ) => $registry->is_registered( 'animewp/' . $slug ) ) );
@@ -152,6 +153,14 @@ $expected_template_parts = array(
 	'header-glass', 'header-hero', 'header-landing', 'header-left',
 	'header-overlay', 'header-right', 'header',
 );
+$layout_descriptions = array();
+foreach ( get_block_templates( array(), 'wp_template' ) as $template ) {
+	if ( 'theme' === $template->source && str_starts_with( $template->slug, 'animewp-' ) ) {
+		$layout_descriptions[ $template->slug ] = $template->description;
+	}
+}
+$check( 'six custom layouts have distinct descriptions for the Templates gallery',
+	6 === count( array_unique( array_filter( $layout_descriptions ) ) ) );
 foreach ( array( 'templates' => $expected_theme_templates, 'parts' => $expected_template_parts ) as $directory => $expected_files ) {
 	$paths = glob( get_theme_file_path( $directory . '/*.html' ) );
 	$actual_files = array_map( static fn( $path ) => basename( $path, '.html' ), $paths );
@@ -258,7 +267,7 @@ $check( 'meaningful freeform content is not removed from imported sources',
 );
 
 // The complete official footer is the footers-category pattern itself, not a second copy.
-$check( '43 reusable parts are defined', 43 === count( $catalog ) );
+$check( '44 reusable parts are defined', 44 === count( $catalog ) );
 $check( 'component categories are registered', array_reduce(
 	array( 'animewp-components', 'animewp-layout-parts', 'animewp-scene-parts' ),
 	static fn ( $pass, $slug ) => $pass && WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( $slug ),

@@ -1,4 +1,4 @@
-const { test, expect, wp, fixtures, capture } = require( './helpers' );
+const { test, expect, wp, fixtures, login, capture } = require( './helpers' );
 
 async function expectOpaque( locator ) {
 	// A visible box can still have a transparent entrance-animated ancestor.
@@ -34,6 +34,100 @@ async function expectPostOnlyNews( page, exampleKey ) {
 	);
 	expect( unexpectedLinks, JSON.stringify( rows ) ).toEqual( [] );
 }
+
+test( 'starter previews keep full-width sections inside the viewport', async ( { page } ) => {
+	await login( page );
+	await page.goto( '/wp-admin/themes.php?page=animewp-start' );
+	await expect( page.getByRole( 'heading', { name: 'Start with AnimeWP' } ) ).toBeVisible();
+	const featured = page.locator( '.animewp-onboarding__featured' );
+	await expect( featured.getByRole( 'heading' ) ).toHaveText( 'Illustrated landing page' );
+	await expect( featured.getByRole( 'link', { name: /Preview starter/ } ) ).toBeVisible();
+	await expect( page.locator( '.animewp-onboarding__steps' ).getByRole( 'link', { name: 'Landing page header' } ) ).toBeVisible();
+	const preview = await page.locator( 'a[href*="animewp_preview=basic"]' ).getAttribute( 'href' );
+	await page.goto( preview );
+	await expect( page ).toHaveTitle( /Series overview .*Starter preview/ );
+	const section = page.locator( 'main > .alignfull' ).first();
+	await expect( section ).toBeVisible();
+	for ( const width of [ 320, 390, 768, 1440 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		const bounds = await section.evaluate( ( element ) => {
+			const { left, right } = element.getBoundingClientRect();
+			return { left, right, viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth };
+		} );
+		expect( Math.abs( bounds.left ) ).toBeLessThanOrEqual( 1 );
+		expect( Math.abs( bounds.right - bounds.viewport ) ).toBeLessThanOrEqual( 1 );
+		expect( bounds.document - bounds.viewport ).toBeLessThanOrEqual( 1 );
+	}
+} );
+
+test( 'illustrated landing page aligns the title, navigation and content and links to live sections', async ( { page } ) => {
+	await page.goto( fixtures().landing.path );
+	await expect( page.locator( 'main h1' ) ).toHaveCount( 1 );
+	await expect( page.locator( '#characters .animewp-profile-card' ) ).toHaveCount( 3 );
+	for ( const width of [ 1440, 1024, 782, 781, 390, 320 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		const layout = await page.evaluate( () => {
+			const rect = ( selector ) => document.querySelector( selector ).getBoundingClientRect();
+			const title = rect( 'header .wp-block-site-title' );
+			const center = ( box ) => box.top + box.height / 2;
+			// Measure the visible text and icon. A 44px link box can still have
+			// its label sitting at the top edge, well above the site title.
+			const items = [ ...document.querySelectorAll( 'header .wp-block-navigation-item__label, header .wp-block-navigation__responsive-container-open svg' ) ]
+				.map( ( node ) => node.getBoundingClientRect() ).filter( ( box ) => box.width > 0 );
+			return {
+				centers: items.map( ( item ) => Math.abs( center( item ) - center( title ) ) ),
+				edges: [ 'main h1', '#introduction .wp-block-columns', '.animewp-profile-grid', 'footer .wp-block-site-title' ]
+					.map( ( selector ) => Math.abs( rect( selector ).left - title.left ) ),
+				overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+				footerGap: rect( 'footer' ).top - rect( 'main' ).bottom,
+			};
+		} );
+		expect( layout.centers ).toHaveLength( width < 782 ? 1 : 5 );
+		expect( Math.max( ...layout.centers, ...layout.edges, layout.overflow, Math.abs( layout.footerGap ) ) ).toBeLessThanOrEqual( 1 );
+	}
+	const open = page.locator( 'header .wp-block-navigation__responsive-container-open' );
+	await expect( open ).toBeVisible();
+	await page.locator( 'header .wp-block-site-title a' ).evaluate( ( link ) => {
+		link.textContent = 'A very long site title for a fictional animation project';
+	} );
+	await expect( open ).toBeInViewport();
+	expect( ( await open.boundingBox() ).width ).toBeGreaterThanOrEqual( 44 );
+	expect( await page.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth ) ).toBeLessThanOrEqual( 1 );
+	await open.press( 'Enter' );
+	await page.locator( 'header a[href="#story"]' ).click();
+	await expect( page.locator( '#story h2' ) ).toBeInViewport();
+	const summary = page.locator( '#story summary' ).first();
+	await summary.press( 'Enter' );
+	await expect( page.locator( '#story details' ).first().locator( 'p' ) ).toBeVisible();
+	await page.locator( 'main .wp-block-cover a[href="#onair"]' ).click();
+	await expect( page.locator( '#onair table' ) ).toBeInViewport();
+} );
+
+test( '404 search leads through a result thumbnail to a responsive article', async ( { page } ) => {
+	await page.goto( '/?p=987654321' );
+	await expect( page.locator( '.animewp-not-found nav a' ) ).toBeVisible();
+	const search = page.locator( '.animewp-not-found input[type="search"]' );
+	await search.fill( fixtures().news.title );
+	await search.press( 'Enter' );
+	const result = page.locator( '.animewp-index-row' ).filter( { hasText: fixtures().news.title } ).first();
+	await expect( result.locator( '.wp-block-post-featured-image a' ) ).toHaveAttribute( 'href', fixtures().news.url );
+	await result.locator( '.wp-block-post-featured-image a' ).click();
+	const intro = page.locator( '.animewp-entry-intro' );
+	await expect( intro.locator( 'h1' ) ).toHaveText( fixtures().news.title );
+	await intro.locator( 'img' ).evaluate( ( image ) => image.decode() );
+	for ( const width of [ 1280, 375, 320 ] ) {
+		await page.setViewportSize( { width, height: 844 } );
+		const title = await intro.locator( 'h1' ).boundingBox();
+		const picture = await intro.locator( 'img' ).boundingBox();
+		expect( picture.height ).toBeLessThanOrEqual( 449 );
+		if ( width >= 782 ) {
+			expect( title.x + title.width ).toBeLessThanOrEqual( picture.x );
+		} else {
+			expect( title.y + title.height ).toBeLessThanOrEqual( picture.y );
+		}
+		expect( await page.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth ) ).toBeLessThanOrEqual( 1 );
+	}
+} );
 
 test( 'core-only basic is readable at desktop and 375px', async ( { page } ) => {
 	wp( 'plugin', 'deactivate', 'animewp-blocks' );

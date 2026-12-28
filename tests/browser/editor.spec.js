@@ -16,10 +16,50 @@ async function ready( page, editor, scope ) {
 	} ) ).toEqual( [] );
 }
 
+test( 'AnimeWP parts are searchable blocks with editable content that survives a reload', async ( { page } ) => {
+	await login( page );
+	const editor = new Editor( { page } );
+	await page.goto( '/wp-admin/post-new.php?post_type=page' );
+	await editor.setPreferences( 'core/edit-post', { welcomeGuide: false } );
+	await expect.poll( () => page.evaluate( () =>
+		window.wp.data.select( 'core/block-editor' ).getInserterItems()
+			.filter( ( item ) => item.category === 'animewp-parts' ).length
+	) ).toBe( 8 );
+
+	await page.locator( '.editor-document-tools__inserter-toggle' ).click();
+	const search = page.locator( '.block-editor-inserter__search input' );
+	await search.fill( 'hero' );
+	await page.locator( '.block-editor-block-types-list__item' )
+		.filter( { hasText: 'Landing page hero' } ).click();
+	await ready( page, editor, 'core/edit-post' );
+	const hero = editor.canvas.locator( '[data-type="core/cover"]' );
+	await expect( hero.locator( '[data-type="core/button"]' ) ).toHaveCount( 2 );
+	// Insert both at page level before focusing an inner block in the cover.
+	await search.fill( 'character' );
+	await page.locator( '.block-editor-block-types-list__item' )
+		.filter( { hasText: 'Character card' } ).click();
+	await ready( page, editor, 'core/edit-post' );
+	const card = editor.canvas.locator( '.animewp-profile-card' );
+	await expect( card ).toHaveCount( 1 );
+	await expect( hero.locator( '.animewp-profile-card' ) ).toHaveCount( 0 );
+	await hero.locator( 'h1[contenteditable="true"]' ).fill( 'My landing page' );
+	const heading = card.locator( '[data-type="core/heading"][contenteditable="true"]' );
+	await expect( heading ).not.toBeEmpty();
+	await heading.fill( '編集したキャラクター名' );
+	await page.evaluate( () => window.wp.data.dispatch( 'core/editor' ).editPost( { title: 'AnimeWP block variation QA' } ) );
+	await page.getByRole( 'button', { name: 'Save draft', exact: true } ).click();
+	await page.waitForFunction( () => ! window.wp.data.select( 'core/editor' ).isEditedPostDirty() );
+	const id = await page.evaluate( () => window.wp.data.select( 'core/editor' ).getCurrentPostId() );
+	await page.goto( '/wp-admin/post.php?post=' + id + '&action=edit' );
+	await ready( page, editor, 'core/edit-post' );
+	await expect( heading ).toHaveText( '編集したキャラクター名' );
+	await expect( hero.locator( 'h1' ) ).toHaveText( 'My landing page' );
+} );
+
 test( 'Post Editor iframe validates, edits, saves and reloads core and plugin examples', async ( { page } ) => {
 	await login( page );
 	const editor = new Editor( { page } );
-	for ( const key of [ 'basic', 'drift' ] ) {
+	for ( const key of [ 'basic', 'landing', 'drift' ] ) {
 		await page.goto( '/wp-admin/post.php?post=' + fixtures()[ key ].id + '&action=edit' );
 		await ready( page, editor, 'core/edit-post' );
 		const paragraph = editor.canvas.locator( '[data-type="core/paragraph"][contenteditable="true"]' ).first();

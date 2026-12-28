@@ -37,3 +37,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '放送・配信：日時の表', 'animewp' ),
+	'description' => __( '放送局・配信サービスと日時の表、注意書き、ボタン。', 'animewp' ),
+);

@@ -6,7 +6,7 @@
 const sections = require( './_sections' );
 
 module.exports = ( helpers ) => {
-	const s = sections( helpers );
+	const s = sections( helpers, { fullPage: true } );
 	const page = ( look ) => [ s.keyVisual( look ), s.introduction( look ), s.story( look ), s.movie( look ), s.characters( look ), s.credits( look ), s.onAir( look ), s.news( look ), s.closing( look ) ];
 	const category = [ 'animewp-example-pages' ];
 	return [

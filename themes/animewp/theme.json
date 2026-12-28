@@ -124,7 +124,7 @@
         {
           "slug": "animewp-serif",
           "name": "端末標準明朝",
-          "fontFamily": "\"Yu Mincho\", \"Hiragino Mincho ProN\", Georgia, serif"
+          "fontFamily": "\"Yu Mincho\", \"Hiragino Mincho ProN\", Georgia, \"Noto Serif CJK JP\", serif"
         },
         {
           "slug": "animewp-latin-serif",

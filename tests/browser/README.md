@@ -22,8 +22,8 @@ Post/Site Editor iframe editing and saving. The last three tests use the standar
 WordPress Updates screen to install a test-only 99.0.0 ZIP with the optional
 plugin inactive or another theme active, and to reject a mismatched checksum.
 
-The **catalog acceptance gate** verifies all 43 separately insertable parts,
-19 example/page patterns, 13 stock theme patterns and two plugin starter
+The **catalog acceptance gate** verifies all 44 separately insertable parts,
+20 example/page patterns, 13 stock theme patterns and two plugin starter
 patterns in the real Gutenberg editor. Each source pattern is opened as a
 separate editable fragment, an actual inner block attribute is changed, the
 post is saved, and every fragment is checked again after reloading. Frontend

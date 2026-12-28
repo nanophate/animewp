@@ -31,3 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( '締めくくり：濃い色の案内', 'animewp' ),
+	'description' => __( '濃い色の区画で、次の行動（フォロー・放送情報）を案内します。', 'animewp' ),
+);

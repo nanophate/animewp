@@ -1,18 +1,20 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 <!-- wp:group {"tagName":"main","anchor":"animewp-main","className":"animewp-main","layout":{"type":"constrained"}} -->
-<main id="animewp-main" class="wp-block-group animewp-main"><!-- wp:group {"layout":{"type":"constrained"},"className":"animewp-entry-heading"} -->
-<div class="wp-block-group animewp-entry-heading">
-<!-- wp:post-title {"level":1} /-->
-<!-- wp:post-date /-->
-<!-- wp:post-terms {"term":"category"} /-->
-</div>
+<main id="animewp-main" class="wp-block-group animewp-main"><!-- wp:group {"align":"wide","className":"animewp-entry-intro","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide animewp-entry-intro"><!-- wp:group {"className":"animewp-entry-heading","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group animewp-entry-heading"><!-- wp:group {"className":"animewp-entry-meta","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group animewp-entry-meta"><!-- wp:post-date {"format":"Y.m.d"} /-->
+<!-- wp:post-terms {"term":"category"} /--></div>
 <!-- /wp:group -->
-<!-- wp:post-featured-image {"align":"wide"} /-->
+<!-- wp:post-title {"level":1,"fontSize":"x-large","fontFamily":"animewp-serif"} /--></div>
+<!-- /wp:group -->
+<!-- wp:post-featured-image {"className":"animewp-entry-image"} /--></div>
+<!-- /wp:group -->
 <!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /-->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"animewp-post-navigation"} -->
+<!-- wp:group {"className":"animewp-post-navigation","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
 <div class="wp-block-group animewp-post-navigation">
-<!-- wp:post-navigation-link {"type":"previous","showTitle":true} /-->
-<!-- wp:post-navigation-link {"type":"next","showTitle":true} /-->
+<!-- wp:post-navigation-link {"type":"previous","showTitle":true,"arrow":"arrow"} /-->
+<!-- wp:post-navigation-link {"type":"next","showTitle":true,"arrow":"arrow"} /-->
 </div>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"comments","tagName":"div"} /-->

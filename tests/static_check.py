@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from package import plugin_installation_files
+from package import LANDING_IMAGES, plugin_installation_files
 from release import COMPONENTS, ReleaseError, validate_feed
 
 EXCLUDED = {".git", ".testenv", ".claude", ".wp-env.override.json", "artifacts", "node_modules", "vendor", "__pycache__"}
@@ -86,6 +86,14 @@ def audit(path):
     check(not (path.name.startswith(".env") or path.suffix in {".pem", ".key", ".p12", ".pfx"}), f"{rel}: secret-bearing filename")
     try:
         data = path.read_bytes()
+        if rel.removeprefix("themes/animewp/") in LANDING_IMAGES and rel.startswith("themes/animewp/"):
+            # The five stills are single-frame VP8 files with no metadata chunks.
+            check(len(data) >= 30 and data[:4] == b"RIFF" and data[8:16] == b"WEBPVP8 "
+                  and data[23:26] == b"\x9d\x01\x2a"
+                  and int.from_bytes(data[4:8], "little") == len(data) - 8
+                  and int.from_bytes(data[16:20], "little") == len(data) - 20,
+                  f"{rel}: invalid WebP still")
+            return
         if rel == "themes/animewp/screenshot.png":
             check(data.startswith(b"\x89PNG\r\n\x1a\n") and len(data) >= 33 and data[12:16] == b"IHDR", f"{rel}: invalid PNG signature/header")
             if len(data) >= 24:

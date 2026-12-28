@@ -89,3 +89,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'キャラクター：切り替えなしの一覧', 'animewp' ),
+	'description' => __( 'イラスト・名前・CV・紹介文をカードで表示。人数を増やすと自動で折り返します。', 'animewp' ),
+);

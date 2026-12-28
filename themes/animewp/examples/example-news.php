@@ -29,3 +29,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'お知らせ：最新記事の一覧', 'animewp' ),
+	'description' => __( '投稿の最新記事を日付付きで並べ、一覧へのボタンを添えます。', 'animewp' ),
+);

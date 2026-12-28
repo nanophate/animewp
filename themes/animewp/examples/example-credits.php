@@ -43,3 +43,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'スタッフ・キャスト：2列の一覧', 'animewp' ),
+	'description' => __( '役職と名前を表で並べる区画。', 'animewp' ),
+);

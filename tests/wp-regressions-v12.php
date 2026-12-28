@@ -24,9 +24,16 @@ try {
  // Default LP menus must work with the core-only starter as well as optional-plugin examples.
  $starters=animewp_starters();
  check_v12('V2 core-only starter is available',isset($starters['basic']));
- foreach(array('basic','simple','blur','drift') as $key){
+ check_v12('Illustrated landing page uses the in-page menu', 'animewp-landing' === ($starters['landing']['template'] ?? '') );
+ preg_match_all('/\bhref="#([^"]*)"/',animewp_pattern_content('animewp/footer-visual'),$footer_links);
+ foreach(array('landing','basic','simple','blur','drift') as $key){
   if(!isset($starters[$key]))continue;
-  preg_match_all('/\bid="([^"]+)"/',animewp_pattern_content($starters[$key]['pattern']),$ids);
+  $content = animewp_pattern_content($starters[$key]['pattern']);
+  preg_match_all('/\bid="([^"]+)"/',$content,$ids);
+  preg_match_all('/\bhref="#([^"]*)"/',$content,$destinations);
+  check_v12($key.' has one main heading', 1 === substr_count($content,'<h1 '));
+  check_v12($key.' buttons target real sections', count($destinations[1]) >= 2 && !array_diff($destinations[1],$ids[1]));
+  check_v12($key.' showcase footer buttons target real sections', count($footer_links[1]) >= 2 && !array_diff($footer_links[1],array_merge($ids[1],['animewp-main'])));
   foreach(array('header-landing','header-glass','footer-visual','footer-minimal') as $menu){
    $links=animewp_v2_menu_fragments(parse_blocks(animewp_pattern_content('animewp/'.$menu)));
    check_v12('V2 '.$menu.' links resolve in '.$key,$links&&!array_diff($links,$ids[1]));

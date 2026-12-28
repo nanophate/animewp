@@ -8,6 +8,26 @@ const { execFileSync } = require( 'node:child_process' );
 const webpack = require( 'webpack' );
 const BuildPolicyPlugin = require( '../scripts/build-policy.cjs' );
 
+test( 'CSS tooling supports the default DOM adapter and SVG stylesheet inlining', () => {
+	const { Document, Element } = require( 'domhandler' );
+	const { selectOne } = require( 'css-select' );
+	const root = new Document( [] );
+	const svg = new Element( 'svg', {} );
+	const shape = new Element( 'path', { id: 'shape', class: 'ink' } );
+	root.children = [ svg ];
+	svg.parent = root;
+	svg.children = [ shape ];
+	shape.parent = svg;
+	for ( const query of [ 'path', '#shape', 'svg > path.ink', 'path:nth-child(1)' ] ) {
+		assert.equal( selectOne( query, root ), shape );
+	}
+	assert.equal( selectOne( 'svg:has(path)', root ), svg );
+	const { data } = require( 'svgo' ).optimize( '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><style>.ink { fill: red }</style><rect class="ink" width="20" height="20"/></svg>' );
+	assert.doesNotMatch( data, /<style|class=/ );
+	assert.match( data, /fill(?:=\"red\"|:red)/ );
+	assert.match( data, /<path/ );
+} );
+
 async function compile( entry, { policy = true, library = 'module.exports = () => "library-without-banner";', ...options } = {} ) {
 	const root = fs.mkdtempSync( path.join( os.tmpdir(), 'animewp-build-policy-' ) );
 	const pkg = path.join( root, 'node_modules/review-fixture' );

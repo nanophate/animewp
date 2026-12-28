@@ -53,3 +53,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->
+<?php
+return array(
+	'title'       => __( 'ストーリー：短い見出しと本文', 'animewp' ),
+	'description' => __( '短い見出し（縦書き・横書きを選べます）、あらすじ、開閉できる各話の紹介。', 'animewp' ),
+);

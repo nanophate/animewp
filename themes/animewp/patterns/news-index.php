@@ -9,18 +9,16 @@
 ?>
 <!-- wp:query {"queryId":0,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"animewp-news-query"} -->
 <div class="wp-block-query animewp-news-query"><!-- wp:post-template {"className":"animewp-news-list"} -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"animewp-news-row"} -->
-<div class="wp-block-group animewp-news-row">
-<!-- wp:post-date {"format":"Y.m.d"} /-->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"animewp-news-copy"} -->
-<div class="wp-block-group animewp-news-copy">
-<!-- wp:post-title {"isLink":true,"level":3} /-->
-<!-- wp:post-terms {"term":"category"} /-->
-</div>
+<!-- wp:group {"className":"animewp-index-row","layout":{"type":"default"}} -->
+<div class="wp-block-group animewp-index-row"><!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group"><!-- wp:post-date {"format":"Y.m.d"} /-->
+<!-- wp:post-terms {"term":"category"} /--></div>
 <!-- /wp:group -->
-</div>
+<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"lead"} /--></div>
 <!-- /wp:group -->
-
+<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"medium","aspectRatio":"16/9","scale":"cover"} /--></div>
+<!-- /wp:group -->
 <!-- /wp:post-template -->
 <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
 <!-- wp:query-pagination-previous /-->
