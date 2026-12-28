@@ -3,17 +3,17 @@
   "status": "published",
   "type": "plugin",
   "slug": "animewp-blocks",
-  "version": "2.0.6",
+  "version": "2.1.0",
   "name": "AnimeWP Blocks",
   "requires": "6.6",
   "requires_php": "8.0",
   "tested": "7.1",
   "homepage": "https://github.com/nanophate/animewp",
-  "download_url": "https://github.com/nanophate/animewp/releases/download/v2.0.6/animewp-blocks-2.0.6.zip",
-  "sha256": "ce786981efe4b5659924afb639229d7ad5d0961d25b7b408bee76214ee4fcdab",
+  "download_url": "https://github.com/nanophate/animewp/releases/download/v2.1.0/animewp-blocks-2.1.0.zip",
+  "sha256": "902eb0dbf8a316dde6bd62dcfbb3808bc59aa6c07f2530f8fe8efb2a1ad5eb19",
   "sections": {
     "description": "<p>Decorated panels, rotated text, image and text layouts, and video buttons for anime and film sites. Saved content stays readable if the plugin is turned off.</p>",
-    "changelog": "<p>* Coordinate the release version with the theme&#x27;s flexible character and cast layout editing.<br>\n* Preserve all existing custom-block saved HTML, carousel navigation, and video links.<br>\n* Update development-only dependency security fixes and editor regression tests; no new runtime dependency is shipped.</p>"
+    "changelog": "<p>* Align release metadata with the theme&#x27;s illustrated landing starter and updated page, post and listing templates.<br>\n* Refresh development-only build and test dependencies, including patched CSS tooling and the serialization harness.<br>\n* Improve cross-browser toolbar and direct-anchor regression coverage; preserve existing saved block HTML and video links.</p>"
   },
-  "last_updated": "2026-11-16T10:33:50Z"
+  "last_updated": "2026-12-28T10:52:49Z"
 }
