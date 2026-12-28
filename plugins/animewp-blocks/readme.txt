@@ -4,7 +4,7 @@ Tags: blocks, carousel, video, animation, anime
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.0.6
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,11 @@ Also includes Decorated Panel, Rotated Text, Image & Text and Video Button from 
 The plugin does not track visitors. YouTube and Vimeo are contacted only when a visitor presses play, unless a Backdrop is set to play the current video muted. Editors can import a YouTube thumbnail into the Media Library; the server downloads it once from i.ytimg.com.
 
 == Changelog ==
+
+= 2.1.0 =
+* Align release metadata with the theme's illustrated landing starter and updated page, post and listing templates.
+* Refresh development-only build and test dependencies, including patched CSS tooling and the serialization harness.
+* Improve cross-browser toolbar and direct-anchor regression coverage; preserve existing saved block HTML and video links.
 
 = 2.0.6 =
 * Coordinate the release version with the theme's flexible character and cast layout editing.
