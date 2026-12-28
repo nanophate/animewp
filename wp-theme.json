@@ -3,17 +3,17 @@
   "status": "published",
   "type": "theme",
   "slug": "animewp",
-  "version": "2.0.6",
+  "version": "2.1.0",
   "name": "animewp",
   "requires": "6.6",
   "requires_php": "8.0",
   "tested": "7.1",
   "homepage": "https://github.com/nanophate/animewp",
-  "download_url": "https://github.com/nanophate/animewp/releases/download/v2.0.6/animewp-2.0.6.zip",
-  "sha256": "6ca39dd0b05d7121c5e6371a6b3241fa9a4b762b71a2f2379157b20018e8bb0a",
+  "download_url": "https://github.com/nanophate/animewp/releases/download/v2.1.0/animewp-2.1.0.zip",
+  "sha256": "ee686ade6a35a34557cdb1beebb2d2cd92f6b453aa2721df2b937c432681579b",
   "sections": {
     "description": "<p>作品の世界観を、標準ブロックで自由に組み立てるテーマ。</p>",
-    "changelog": "<p>* キャラクター・キャストの一覧でカードを追加し、2＋3／3＋2の自由な行構成に変更できる編集操作を追加。行の追加や自動折り返しへの復帰にも対応。<br>\n* 各人物カードにキャッチフレーズ・紹介文・2カラムの追加操作を用意。既存のグリッドも引き続き編集でき、標準ブロックの挿入・移動・削除・複製が可能。<br>\n* Gutenbergでの保存・再読込・公開画面・モバイル表示の回帰テストを強化。開発用依存関係をセキュリティ修正版へ更新（配布ZIPには含まず）。</p>"
+    "changelog": "<p>* 標準ブロックで編集できる「イラストで魅せる作品LP」と、画像・見出し・人物カードなどの編集可能な部品を追加。<br>\n* ページ・記事・一覧・検索・404のテンプレートと見本を整え、ナビゲーションやスマートフォンでの表示を改善。<br>\n* 本文と共通テンプレートの編集入口を案内し、見本の導入画面とラベルを日本語・英語で利用できるよう改善。<br>\n* 開発用依存関係の監査修正と、WordPress・主要ブラウザーでの保存・再読込・ZIP更新の検証を更新。</p>"
   },
-  "last_updated": "2026-11-16T10:33:50Z"
+  "last_updated": "2026-12-28T10:52:49Z"
 }
