@@ -83,16 +83,21 @@ test( 'saved sticky headers measure direct links, resized images and compact mot
 test( 'logged-in sticky headers follow the fixed or scrolling WordPress toolbar at mobile breakpoints', async ( { page } ) => {
 	await login( page );
 	for ( const width of [ 1280, 700, 600, 375 ] ) {
-		await page.setViewportSize( { width, height: 900 } );
-		await page.goto( fixtures().header_compact.path + '#qa-header-target' );
-		const toolbar = page.locator( '#wpadminbar' );
-		await expect( toolbar ).toHaveCSS( 'position', width <= 600 ? 'absolute' : 'fixed' );
-		await expect( page.locator( 'html' ) ).toHaveClass( /animewp-is-scrolled/ );
-		await expectMeasuredHeader( page );
-		const expectedTop = width <= 600 ? 0 : ( await toolbar.boundingBox() ).height;
-		await expect.poll( () => page.locator( 'header.wp-block-template-part' ).evaluate( ( element ) => element.getBoundingClientRect().top ) ).toBeCloseTo( expectedTop, 0 );
-		await expectClearTarget( page );
-		await capture( page, 'header-toolbar-' + width, { fullPage: false } );
+		await test.step( 'Direct anchor at ' + width + 'px', async () => {
+			// Firefox treats repeated navigation to the same URL and hash as a
+			// same-document jump. Exercise a fresh direct link at each width.
+			await page.goto( 'about:blank' );
+			await page.setViewportSize( { width, height: 900 } );
+			await page.goto( fixtures().header_compact.path + '#qa-header-target' );
+			const toolbar = page.locator( '#wpadminbar' );
+			await expect( toolbar ).toHaveCSS( 'position', width <= 600 ? 'absolute' : 'fixed' );
+			await expect( page.locator( 'html' ) ).toHaveClass( /animewp-is-scrolled/ );
+			await expectMeasuredHeader( page );
+			const expectedTop = width <= 600 ? 0 : ( await toolbar.boundingBox() ).height;
+			await expect.poll( () => page.locator( 'header.wp-block-template-part' ).evaluate( ( element ) => element.getBoundingClientRect().top ) ).toBeCloseTo( expectedTop, 0 );
+			await expectClearTarget( page );
+			await capture( page, 'header-toolbar-' + width, { fullPage: false } );
+		} );
 	}
 } );
 
